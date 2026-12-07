@@ -1589,15 +1589,18 @@ function TraineeLiveEnd({
 }
 
 function Splash({ go }: { go: () => void }) {
-  useEffect(() => { const t = setTimeout(go, 2400); return () => clearTimeout(t) }, [go])
+  useEffect(() => { const t = setTimeout(go, 3200); return () => clearTimeout(t) }, [go])
   return (
-    <div onClick={go} style={{
+    <div className="splash-screen" onClick={go} style={{
       flex: 1, display: "flex", flexDirection: "column",
       alignItems: "center", justifyContent: "center",
       background: "radial-gradient(circle at 50% 42%,#174C88 0%,#0A2B54 38%,#04152B 100%)",
       position: "relative", overflow: "hidden", cursor: "pointer",
     }}>
       <StatusBar light/>
+      <div className="splash-aurora splash-aurora-one"/>
+      <div className="splash-aurora splash-aurora-two"/>
+      <div className="splash-grid"/>
       {/* Decorative rings */}
       {[190,290,390].map((r,i) => (
         <div className="splash-orbit" key={r} style={{ position: "absolute", width: r, height: r, borderRadius: "50%", border: `1px solid rgba(255,255,255,${0.06 - i*0.015})`, top: "50%", left: "50%", transform: "translate(-50%,-50%)", animationDelay: `${i * .38}s` }}/>
@@ -1615,22 +1618,26 @@ function Splash({ go }: { go: () => void }) {
       ))}
       {/* Logo block */}
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22, marginTop: 4, position: "relative", zIndex: 2 }}>
-        <div className="splash-logo" style={{ padding: 8, borderRadius: 50, background: "linear-gradient(145deg,rgba(70,218,255,.55),rgba(255,255,255,.06))", backdropFilter: "blur(16px)", border: "1px solid rgba(132,226,255,0.72)", boxShadow: "0 28px 80px rgba(0,9,28,.52), 0 0 58px rgba(38,194,255,.28)" }}>
-          <LogoMark size={194} light/>
+        <div className="splash-logo-stage">
+          <div className="splash-halo"/>
+          <div className="splash-logo" style={{ padding: 8, borderRadius: 50, background: "linear-gradient(145deg,rgba(70,218,255,.55),rgba(255,255,255,.06))", backdropFilter: "blur(16px)", border: "1px solid rgba(132,226,255,0.72)", boxShadow: "0 28px 80px rgba(0,9,28,.52), 0 0 58px rgba(38,194,255,.28)", position: "relative", overflow: "hidden" }}>
+            <LogoMark size={194} light/>
+            <span className="splash-logo-sheen"/>
+          </div>
         </div>
-        <div style={{ textAlign: "center" }}>
-          <div style={{ fontFamily: LAT, color: "white", fontWeight: 900, letterSpacing: 2.6, fontSize: 21 }}>TEAC TEACHER</div>
+        <div className="splash-copy" style={{ textAlign: "center" }}>
+          <div className="splash-wordmark" style={{ fontFamily: LAT, color: "white", fontWeight: 900, letterSpacing: 2.6, fontSize: 21 }}>TEAC TEACHER</div>
           <p style={{ margin: "8px 0 0", fontFamily: AR, fontSize: 14, color: "rgba(255,255,255,0.72)", fontWeight: 600 }}>منصة تعليم واحدة لكل هدف</p>
         </div>
       </div>
       {/* Loading bar */}
-      <div style={{ position: "absolute", bottom: 56, left: "50%", transform: "translateX(-50%)", width: 64, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.15)" }}>
-        <div style={{ height: "100%", borderRadius: 2, background: "rgba(255,255,255,0.9)", animation: "splashLoad 2.2s ease forwards" }}/>
+      <div className="splash-loader" style={{ position: "absolute", bottom: 53, left: "50%", width: 88, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.13)", overflow: "hidden" }}>
+        <div className="splash-loader-fill"/>
       </div>
-      <div style={{ position: "absolute", bottom: 82, display: "flex", gap: 7 }}>
-        {["LIVE", "COURSES", "AI"].map((x) => <span key={x} style={{ fontFamily: LAT, fontSize: 9, fontWeight: 800, letterSpacing: .6, color: "rgba(255,255,255,.72)", padding: "5px 9px", borderRadius: 99, border: "1px solid rgba(255,255,255,.16)", background: "rgba(255,255,255,.06)" }}>{x}</span>)}
+      <div className="splash-chips" style={{ position: "absolute", bottom: 82, display: "flex", gap: 7 }}>
+        {["LIVE", "COURSES", "AI"].map((x, i) => <span className="splash-chip" key={x} style={{ fontFamily: LAT, fontSize: 9, fontWeight: 800, letterSpacing: .6, color: "rgba(255,255,255,.72)", padding: "5px 9px", borderRadius: 99, border: "1px solid rgba(255,255,255,.16)", background: "rgba(255,255,255,.06)", animationDelay: `${1.15 + i * .14}s` }}>{x}</span>)}
       </div>
-      <style>{`@keyframes splashLoad{from{width:0}to{width:100%}}`}</style>
+      <div className="splash-tap" style={{ position: "absolute", bottom: 29, fontFamily: AR, fontSize: 9, color: "rgba(255,255,255,.36)" }}>اضغط للمتابعة</div>
     </div>
   )
 }
