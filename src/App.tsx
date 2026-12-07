@@ -383,7 +383,7 @@ type Screen =
   | "t-id" | "t-review" | "t-pending" | "t-verified" | "t-failed"
   | "s-wallet" | "t-wallet" | "add-money" | "pay-ok" | "pay-fail" | "tx" | "tx-detail"
   | "withdraw" | "payout-add" | "withdraw-status" | "reports"
-  | "s-plans" | "t-plans" | "plan-compare" | "checkout" | "sub-ok" | "sub-manage" | "sub-fail" | "online-platforms"
+  | "s-plans" | "t-plans" | "plan-compare" | "checkout" | "sub-ok" | "sub-manage" | "sub-fail" | "online-platforms" | "live-platform"
   | "ai-usage" | "ai-limit" | "ai-addon"
   | "pkg-create" | "pkg-list" | "pkg-detail"
   | "coupon" | "referral" | "refund" | "cancel-session"
@@ -896,6 +896,193 @@ function HomeSection({ title, action, onAction, children }: {
   )
 }
 
+function HomePackagesBanner({ go, role }: { go: Go; role: Role }) {
+  const title = role === "t"
+    ? "كبّر شغلك مع باقات المدرسين"
+    : role === "p"
+      ? "اختار الأنسب لتعلّم أولادك"
+      : role === "tr"
+        ? "باقات تعلّم تناسب هدفك"
+        : "كل منصات التعلّم في مكان واحد"
+  const packs = role === "t"
+    ? [["Teacher Pro", "149 ج.م"], ["بث مباشر", "من 120 ج.م"], ["بيع كورسات", "مرن"]]
+    : [["Student Plus", "89 ج.م"], ["Live", "من 120 ج.م"], ["كورسات", "من 299 ج.م"]]
+  return (
+    <Card onClick={() => go("online-platforms")} style={{ marginBottom: 16, padding: 0, color: "white", overflow: "hidden", background: "linear-gradient(135deg,#061A33 0%,#123B73 58%,#147EB7 100%)", border: "1px solid rgba(77,191,255,.32)", position: "relative" }}>
+      <div style={{ position: "absolute", width: 160, height: 160, borderRadius: "50%", background: "rgba(69,213,255,.12)", left: -56, top: -72 }}/>
+      <div style={{ padding: "16px 16px 13px", position: "relative" }}>
+        <div style={{ display: "flex", gap: 11, alignItems: "center" }}>
+          <LogoMark size={52} light/>
+          <div style={{ flex: 1 }}>
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8 }}>
+              <span style={{ fontFamily: AR, fontWeight: 900, fontSize: 16 }}>{title}</span>
+              <span style={{ fontSize: 18 }}>‹</span>
+            </div>
+            <div style={{ fontFamily: AR, fontSize: 11, color: "rgba(255,255,255,.72)", marginTop: 3 }}>الأسعار والمزايا واضحة قبل الاشتراك</div>
+          </div>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6, marginTop: 13 }}>
+          {packs.map(([name, price]) => (
+            <div key={name} style={{ padding: "8px 6px", textAlign: "center", borderRadius: 11, background: "rgba(255,255,255,.1)", border: "1px solid rgba(255,255,255,.12)" }}>
+              <div style={{ fontFamily: AR, fontSize: 9, color: "rgba(255,255,255,.7)", whiteSpace: "nowrap" }}>{name}</div>
+              <div style={{ fontFamily: AR, fontSize: 11, fontWeight: 900, marginTop: 2, whiteSpace: "nowrap" }}>{price}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ padding: "8px 16px", background: "rgba(3,13,30,.24)", fontFamily: AR, fontSize: 11, fontWeight: 800, textAlign: "center", color: "#8FE8FF" }}>عرض كل الباقات والمنصات</div>
+    </Card>
+  )
+}
+
+type CommunityKind = "article" | "work" | "book" | "course"
+type CommunityPrice = "free" | "paid"
+type CommunityPost = {
+  id: string
+  author: string
+  authorRole: string
+  kind: CommunityKind
+  priceType: CommunityPrice
+  price?: string
+  title: string
+  body: string
+  image?: string
+  time: string
+  likes: number
+  comments: number
+  liked?: boolean
+}
+
+const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
+  {
+    id: "post-article-1", author: "د/ منى عبدالسلام", authorRole: "مدرّسة موثّقة", kind: "article", priceType: "free",
+    title: "5 طرق تثبّت بيها المعلومة قبل الامتحان", body: "المراجعة المتباعدة وحل سؤال بعد كل فكرة أهم من قراءة المحاضرة أكثر من مرة. جرّب الخطة دي لمدة أسبوع وسجّل تقدمك.",
+    time: "منذ 35 دقيقة", likes: 184, comments: 27,
+  },
+  {
+    id: "post-work-1", author: "سارة محمود", authorRole: "طالبة · هندسة", kind: "work", priceType: "free",
+    title: "مشروع Smart Attendance", body: "ده نموذج المشروع اللي اشتغلت عليه مع فريقي. النظام بيسجل الحضور ويعرض تقرير أسبوعي للمدرس.",
+    image: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80",
+    time: "منذ ساعتين", likes: 96, comments: 18,
+  },
+  {
+    id: "post-book-1", author: "TEAC Library", authorRole: "مكتبة رقمية", kind: "book", priceType: "free",
+    title: "ملخص أساسيات Data Structures", body: "كتاب عربي مختصر مع أمثلة وتمارين للمراجعة السريعة.",
+    time: "اليوم", likes: 231, comments: 34,
+  },
+  {
+    id: "post-course-1", author: "أ/ محمد حسن", authorRole: "مدرّب موثّق", kind: "course", priceType: "paid", price: "299 ج.م",
+    title: "Data Structures من الصفر", body: "18 درس مسجّل + اختبار بعد كل وحدة + جلستين Live للمراجعة.",
+    image: "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=900&q=80",
+    time: "أمس", likes: 142, comments: 22,
+  },
+]
+
+const CommunityCtx = createContext<{
+  posts: CommunityPost[]
+  addPost: (post: CommunityPost) => void
+  toggleLike: (id: string) => void
+}>({ posts: INITIAL_COMMUNITY_POSTS, addPost: () => {}, toggleLike: () => {} })
+
+function CommunityFeed({ go, role }: { go: Go; role: Role }) {
+  const { posts, addPost, toggleLike } = useContext(CommunityCtx)
+  const toast = useToast()
+  const [tab, setTab] = useState<"all" | CommunityKind>("all")
+  const [priceFilter, setPriceFilter] = useState<"all" | CommunityPrice>("all")
+  const [writing, setWriting] = useState(false)
+  const [kind, setKind] = useState<CommunityKind>("article")
+  const [priceType, setPriceType] = useState<CommunityPrice>("free")
+  const [title, setTitle] = useState("")
+  const [body, setBody] = useState("")
+  const [price, setPrice] = useState("")
+  const user = role === "t"
+    ? { name: "أ/ محمد أحمد", label: "مدرّس" }
+    : role === "p"
+      ? { name: "أحمد محمد", label: "ولي أمر" }
+      : role === "tr"
+        ? { name: "أحمد متدرّب", label: "متدرّب" }
+        : { name: "أحمد محمد", label: "طالب" }
+  const tabs: { id: "all" | CommunityKind; label: string }[] = [
+    { id: "all", label: "الكل" }, { id: "article", label: "مقالات" }, { id: "work", label: "أعمال الناس" }, { id: "book", label: "كتب" }, { id: "course", label: "كورسات" },
+  ]
+  const showPricing = tab === "book" || tab === "course"
+  const visible = posts.filter((post) => (tab === "all" || post.kind === tab) && (!showPricing || priceFilter === "all" || post.priceType === priceFilter))
+  const publish = () => {
+    if (!title.trim() || !body.trim()) { toast("اكتب عنوان ومحتوى المنشور"); return }
+    addPost({
+      id: `community-${Date.now()}`, author: user.name, authorRole: user.label, kind,
+      priceType: kind === "book" || kind === "course" ? priceType : "free",
+      price: priceType === "paid" && (kind === "book" || kind === "course") ? `${price || "99"} ج.م` : undefined,
+      title: title.trim(), body: body.trim(), time: "الآن", likes: 0, comments: 0,
+    })
+    setTitle(""); setBody(""); setPrice(""); setWriting(false); setTab(kind)
+    toast("تم نشر المحتوى في مجتمع TEAC")
+  }
+  const kindLabel: Record<CommunityKind, string> = { article: "مقال", work: "عمل", book: "كتاب", course: "كورس" }
+  return (
+    <div style={{ marginBottom: 18 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+        <div><div style={{ fontFamily: AR, fontWeight: 900, fontSize: 17 }}>مجتمع TEAC</div><div style={{ fontFamily: AR, fontSize: 11, color: T.muted }}>اتعلم، شارك شغلك، واكتشف محتوى جديد</div></div>
+        <Chip color={T.emerald}>متجدد</Chip>
+      </div>
+
+      <Card style={{ marginBottom: 12, padding: 13 }}>
+        <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
+          <Avatar name={user.name} size={38}/>
+          <button onClick={() => setWriting(true)} style={{ flex: 1, textAlign: "right", padding: "11px 14px", borderRadius: 18, border: `1px solid ${T.border}`, background: T.bg, color: T.muted, fontFamily: AR, cursor: "pointer" }}>اكتب مقالاً أو اعرض شغلك...</button>
+        </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6, marginTop: 10 }}>
+          {[{ k: "article", l: "✍️ مقال" }, { k: "work", l: "💼 عملك" }, { k: "book", l: "📚 كتاب" }].map((x) => <button key={x.k} onClick={() => { setKind(x.k as CommunityKind); setWriting(true) }} style={{ border: "none", borderRadius: 10, background: T.brandXLight, padding: 8, color: T.sub, fontFamily: AR, fontWeight: 700, fontSize: 11, cursor: "pointer" }}>{x.l}</button>)}
+        </div>
+      </Card>
+
+      {writing && <Card style={{ marginBottom: 12, border: `1.5px solid ${T.brand}35`, padding: 14 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}><span style={{ fontFamily: AR, fontWeight: 900 }}>منشور جديد</span><button onClick={() => setWriting(false)} style={{ border: "none", background: T.gray, borderRadius: 20, width: 28, height: 28, cursor: "pointer" }}>×</button></div>
+        <div style={{ display: "flex", gap: 6, overflowX: "auto", marginBottom: 10 }}>
+          {(["article", "work", "book", "course"] as CommunityKind[]).map((x) => <Chip key={x} filled={kind === x} onClick={() => setKind(x)}>{kindLabel[x]}</Chip>)}
+        </div>
+        <Input placeholder="عنوان المحتوى" value={title} onChange={setTitle}/>
+        <textarea value={body} onChange={(e) => setBody(e.target.value)} placeholder="شارك الفكرة أو تفاصيل شغلك..." dir="rtl" style={{ width: "100%", minHeight: 92, resize: "none", marginTop: 8, padding: "12px 14px", borderRadius: 14, border: `1.5px solid ${T.border}`, background: T.card, color: T.text, fontFamily: AR, fontSize: 14, outline: "none" }}/>
+        {(kind === "book" || kind === "course") && <div style={{ marginTop: 9 }}>
+          <div style={{ display: "flex", gap: 7, marginBottom: 8 }}><Chip filled={priceType === "free"} color={T.emerald} onClick={() => setPriceType("free")}>مجاني</Chip><Chip filled={priceType === "paid"} color={T.amber} onClick={() => setPriceType("paid")}>مدفوع</Chip></div>
+          {priceType === "paid" && <Input placeholder="السعر بالجنيه" value={price} onChange={setPrice}/>} 
+        </div>}
+        <Btn onClick={publish} style={{ minHeight: 44, padding: "10px 16px", marginTop: 10 }}>نشر الآن</Btn>
+      </Card>}
+
+      <div style={{ display: "flex", gap: 6, overflowX: "auto", paddingBottom: 3, marginBottom: 9 }}>
+        {tabs.map((item) => <Chip key={item.id} filled={tab === item.id} onClick={() => { setTab(item.id); setPriceFilter("all") }}>{item.label}</Chip>)}
+      </div>
+      {showPricing && <div style={{ display: "flex", gap: 7, marginBottom: 10 }}>
+        {(["all", "free", "paid"] as const).map((x) => <button key={x} onClick={() => setPriceFilter(x)} style={{ padding: "7px 13px", borderRadius: 99, border: `1px solid ${priceFilter === x ? T.brand : T.border}`, background: priceFilter === x ? T.brandLight : T.card, color: priceFilter === x ? T.brand : T.muted, fontFamily: AR, fontWeight: 700, fontSize: 11, cursor: "pointer" }}>{x === "all" ? "الكل" : x === "free" ? "مجاني" : "مدفوع"}</button>)}
+      </div>}
+
+      {visible.map((post) => <Card key={post.id} style={{ marginBottom: 11, padding: 0, overflow: "hidden", border: `1px solid ${T.border}` }}>
+        <div style={{ padding: "14px 14px 10px" }}>
+          <div style={{ display: "flex", gap: 9, alignItems: "center" }}>
+            <Avatar name={post.author} size={40} bg={post.kind === "course" ? T.ai : post.kind === "book" ? T.emerald : T.brand}/>
+            <div style={{ flex: 1 }}><div style={{ fontFamily: AR, fontWeight: 900, fontSize: 13 }}>{post.author}</div><div style={{ fontFamily: AR, fontSize: 10, color: T.muted }}>{post.authorRole} · {post.time}</div></div>
+            <Chip color={post.kind === "book" ? T.emerald : post.kind === "course" ? T.ai : T.brand}>{kindLabel[post.kind]}</Chip>
+          </div>
+          <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 16, marginTop: 12 }}>{post.title}</div>
+          <p style={{ fontFamily: AR, fontSize: 13, color: T.sub, lineHeight: 1.75, margin: "6px 0 0" }}>{post.body}</p>
+        </div>
+        {post.image && <img src={post.image} alt={post.title} loading="lazy" style={{ display: "block", width: "100%", height: 170, objectFit: "cover" }}/>} 
+        {(post.kind === "book" || post.kind === "course") && <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, padding: "11px 14px", background: post.priceType === "free" ? T.emeraldLt : T.amberLt }}>
+          <div><div style={{ fontFamily: AR, fontWeight: 900, color: post.priceType === "free" ? T.emerald : T.amber }}>{post.priceType === "free" ? "مجاني" : post.price}</div><div style={{ fontFamily: AR, fontSize: 10, color: T.muted }}>{post.kind === "book" ? "كتاب رقمي" : "وصول للكورس"}</div></div>
+          <button onClick={() => go(post.kind === "course" ? "courses" : "online-platforms")} style={{ border: "none", borderRadius: 11, padding: "9px 14px", background: post.priceType === "free" ? T.emerald : T.amber, color: "white", fontFamily: AR, fontWeight: 800, cursor: "pointer" }}>{post.kind === "book" ? "عرض الكتاب" : "عرض الكورس"}</button>
+        </div>}
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", borderTop: `1px solid ${T.border}` }}>
+          <button onClick={() => toggleLike(post.id)} style={{ border: "none", background: "white", padding: 10, color: post.liked ? T.rose : T.muted, fontFamily: AR, fontWeight: 700, cursor: "pointer" }}>{post.liked ? "♥" : "♡"} {post.likes}</button>
+          <button onClick={() => toast("التعليقات متاحة داخل المنشور") } style={{ border: "none", borderRight: `1px solid ${T.border}`, background: "white", padding: 10, color: T.muted, fontFamily: AR, fontWeight: 700, cursor: "pointer" }}>◌ {post.comments} تعليق</button>
+          <button onClick={() => toast("تم نسخ رابط المنشور") } style={{ border: "none", borderRight: `1px solid ${T.border}`, background: "white", padding: 10, color: T.muted, fontFamily: AR, fontWeight: 700, cursor: "pointer" }}>↗ مشاركة</button>
+        </div>
+      </Card>)}
+      {!visible.length && <EmptyBlock title="لا يوجد محتوى هنا بعد" sub="كن أول من ينشر في هذا القسم." actions={[{ label: "إنشاء منشور", onClick: () => setWriting(true) }]}/>} 
+    </div>
+  )
+}
+
 function QuickTile({ label, sub, onClick, color = T.brand }: {
   label: string; sub?: string; onClick: () => void; color?: string
 }) {
@@ -1099,6 +1286,8 @@ function TraineeHome({
           <QuickTile label="تقدّمي" sub={`${avgPct}%`} onClick={() => go("tr-progress")} color={T.brand}/>
           <QuickTile label="جلسات Live" sub={`${lives.length} قادمة`} onClick={() => go("tr-lives")} color={T.teal}/>
         </div>
+        <HomePackagesBanner go={go} role="tr"/>
+        <CommunityFeed go={go} role="tr"/>
         {enrolledCourses.length > 0 && (
           <HomeSection title="كمّل من حيث وقفت">
             {enrolledCourses.slice(0, 3).map((c) => {
@@ -1411,7 +1600,7 @@ function Splash({ go }: { go: () => void }) {
       <StatusBar light/>
       {/* Decorative rings */}
       {[190,290,390].map((r,i) => (
-        <div key={r} style={{ position: "absolute", width: r, height: r, borderRadius: "50%", border: `1px solid rgba(255,255,255,${0.06 - i*0.015})`, top: "50%", left: "50%", transform: "translate(-50%,-50%)" }}/>
+        <div className="splash-orbit" key={r} style={{ position: "absolute", width: r, height: r, borderRadius: "50%", border: `1px solid rgba(255,255,255,${0.06 - i*0.015})`, top: "50%", left: "50%", transform: "translate(-50%,-50%)", animationDelay: `${i * .38}s` }}/>
       ))}
       {/* Floating particles */}
       {[
@@ -1420,7 +1609,7 @@ function Splash({ go }: { go: () => void }) {
         {bottom:"22%",left:"16%",s:17,op:.28},
         {bottom:"14%",right:"12%",s:11,op:.2},
       ].map((p,i) => (
-        <div key={i} style={{ position:"absolute", color:"white", width:p.s, height:p.s, opacity:p.op, top:p.top,right:(p as any).right,left:(p as any).left,bottom:(p as any).bottom }}>
+        <div className="splash-spark" key={i} style={{ position:"absolute", color:"white", width:p.s, height:p.s, opacity:p.op, top:p.top,right:(p as any).right,left:(p as any).left,bottom:(p as any).bottom, animationDelay: `${.3 + i * .45}s` }}>
           {Ic.sparkle}
         </div>
       ))}
@@ -1802,24 +1991,8 @@ function StudentHome({ go, hasTeacher }: { go: Go; hasTeacher: boolean }) {
           <QuickTile label="المهام" sub="واجب + حصة" onClick={() => go("tasks")} color={T.amber}/>
         </div>
 
-        <Card
-          onClick={() => go("online-platforms")}
-          style={{
-            marginBottom: 16, padding: "18px", color: "white", overflow: "hidden",
-            background: "linear-gradient(135deg,#071F3B 0%,#123B73 58%,#1D63A8 100%)",
-            border: "1px solid rgba(77,191,255,.32)", position: "relative",
-          }}
-        >
-          <div style={{ position: "absolute", width: 120, height: 120, borderRadius: "50%", background: "rgba(69,190,255,.14)", left: -35, top: -48 }}/>
-          <div style={{ display: "flex", alignItems: "center", gap: 12, position: "relative" }}>
-            <LogoMark size={58} light/>
-            <div style={{ flex: 1 }}>
-              <Chip color="#5ED6FF" filled>جديد</Chip>
-              <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 17, marginTop: 8 }}>منصات التعلّم الأونلاين</div>
-              <div style={{ fontFamily: AR, fontSize: 12, color: "rgba(255,255,255,.78)", marginTop: 3 }}>Live · كورسات مسجلة · AI — الأسعار تبدأ من 89 ج.م</div>
-            </div>
-          </div>
-        </Card>
+        <HomePackagesBanner go={go} role="s"/>
+        <CommunityFeed go={go} role="s"/>
 
         <HomeSection title="كمّل تعلمك">
           <Card style={{ background: "linear-gradient(145deg,#EAF2FB 0%,white 80%)", border: `1px solid ${T.border}` }}>
@@ -1961,6 +2134,8 @@ function TeacherHome({ go, empty, verified }: { go: Go; empty?: boolean; verifie
               <Btn onClick={() => go("t-id")}>ابدأ التوثيق</Btn>
             </Card>
           )}
+          <HomePackagesBanner go={go} role="t"/>
+          <CommunityFeed go={go} role="t"/>
           <EmptyBlock
             title="ابدأ مع Teac Teacher"
             sub="أنشئ فصلك الأول أو حضّر محتوى بالذكاء الاصطناعي قبل ما ينضم الطلاب."
@@ -2026,6 +2201,8 @@ function TeacherHome({ go, empty, verified }: { go: Go; empty?: boolean; verifie
           <QuickTile label="تحضير درس" sub="المعلم الذكي" onClick={() => go("t-ai")} color={T.ai}/>
           <QuickTile label="إنشاء فصل" sub="كود للطلاب" onClick={() => go("create-class")} color={T.teal}/>
         </div>
+        <HomePackagesBanner go={go} role="t"/>
+        <CommunityFeed go={go} role="t"/>
 
         <HomeSection title="فصولي" action="الكل" onAction={() => go("class")}>
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -2828,6 +3005,8 @@ function UniversityHome({
         <Btn onClick={markStudied} style={{ marginBottom: 12, opacity: studiedToday ? 0.7 : 1 }}>
           {studiedToday ? "تم تسجيل مذاكرة النهاردة ✓" : "سجّل إنك ذكرت النهاردة"}
         </Btn>
+        <HomePackagesBanner go={go} role="s"/>
+        <CommunityFeed go={go} role="s"/>
 
         <Card style={{ marginBottom: 12, padding: 14 }}>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, fontFamily: AR, fontSize: 12 }}>
@@ -4075,6 +4254,67 @@ function MoreGroup({ title, children }: { title: string; children: ReactNode }) 
   )
 }
 
+function LiveClassPlatform({ go, role }: { go: Go; role: Role | null }) {
+  const [tab, setTab] = useState<"today" | "next" | "past">("today")
+  const back: Screen = role === "t" ? "t-account" : role === "p" ? "p-more" : "s-account"
+  const isTeacher = role === "t"
+  const isParent = role === "p"
+  const classes = {
+    today: [
+      { id: "math-live", subject: "الرياضيات — المعادلات الخطية", teacher: "أ/ محمد حسن", day: "اليوم", time: "8:00 م", duration: "60 دقيقة", room: "الصف الأول الثانوي", status: "open" },
+      { id: "physics-today", subject: "الفيزياء — قوانين نيوتن", teacher: "أ/ سارة علي", day: "اليوم", time: "10:00 م", duration: "75 دقيقة", room: "مراجعة عامة", status: "soon" },
+    ],
+    next: [
+      { id: "english-next", subject: "English — Present Perfect", teacher: "أ/ أحمد سامي", day: "غداً", time: "6:30 م", duration: "45 دقيقة", room: "مجموعة اللغة", status: "soon" },
+      { id: "calc-next", subject: "Calculus 2 — Final Revision", teacher: "د/ منى خالد", day: "الخميس", time: "9:00 م", duration: "90 دقيقة", room: "طلاب الهندسة", status: "soon" },
+    ],
+    past: [
+      { id: "chem-past", subject: "الكيمياء — الروابط", teacher: "أ/ خالد محمود", day: "أمس", time: "7:00 م", duration: "55 دقيقة", room: "الصف الأول الثانوي", status: "done" },
+    ],
+  } as const
+  const rows = classes[tab]
+  const enter = () => go(isTeacher ? "live" : isParent ? "live-detail" : "live-wait")
+  return (
+    <Page title="المنصة" onBack={() => go(back)} pad={false}>
+      <div style={{ padding: "10px 16px 22px" }}>
+        <div style={{ borderRadius: 24, padding: "18px", background: "linear-gradient(145deg,#04152B 0%,#0B3768 55%,#0EA5E9 130%)", color: "white", position: "relative", overflow: "hidden", marginBottom: 14 }}>
+          <div className="live-platform-pulse" style={{ position: "absolute", width: 170, height: 170, borderRadius: "50%", border: "1px solid rgba(91,220,255,.25)", left: -55, top: -80 }}/>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", position: "relative" }}>
+            <div style={{ display: "flex", gap: 10, alignItems: "center" }}><LogoMark size={48} light/><div><div style={{ fontFamily: AR, fontWeight: 900, fontSize: 18 }}>منصة TEAC المباشرة</div><div style={{ fontFamily: AR, fontSize: 11, color: "rgba(255,255,255,.72)" }}>حصص وبث مباشر فقط</div></div></div>
+            <span className="live-dot" style={{ width: 10, height: 10, borderRadius: "50%", background: "#34D399", boxShadow: "0 0 0 5px rgba(52,211,153,.16)" }}/>
+          </div>
+          <div style={{ marginTop: 16, padding: "13px", borderRadius: 16, background: "rgba(255,255,255,.1)", border: "1px solid rgba(255,255,255,.14)", position: "relative" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><Chip color="#34D399" filled>متاحة الآن</Chip><span style={{ fontFamily: AR, fontSize: 11, color: "rgba(255,255,255,.7)" }}>تبدأ خلال 08:32</span></div>
+            <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 17, marginTop: 10 }}>الرياضيات — المعادلات الخطية</div>
+            <div style={{ fontFamily: AR, fontSize: 12, color: "rgba(255,255,255,.76)", marginTop: 4 }}>أ/ محمد حسن · اليوم 8:00 م · 60 دقيقة</div>
+          </div>
+          <button onClick={enter} style={{ width: "100%", marginTop: 12, border: "none", borderRadius: 14, padding: "12px 16px", background: "white", color: T.brand, fontFamily: AR, fontSize: 14, fontWeight: 900, cursor: "pointer", position: "relative" }}>{isTeacher ? "بدء البث المباشر" : isParent ? "عرض تفاصيل الحصة" : "دخول المنصة المباشرة"}</button>
+        </div>
+
+        <Card style={{ padding: 12, marginBottom: 14, background: T.aiXLight, border: `1px solid ${T.ai}22` }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 6, textAlign: "center" }}>
+            {[["الدرس", "المعادلات"], ["المدرس", "أ/ محمد"], ["الساعة", "8:00 م"]].map(([k,v]) => <div key={k}><div style={{ fontFamily: AR, fontSize: 10, color: T.muted }}>{k}</div><div style={{ fontFamily: AR, fontSize: 12, fontWeight: 900, color: T.text, marginTop: 2 }}>{v}</div></div>)}
+          </div>
+        </Card>
+
+        <div style={{ display: "flex", background: T.gray, padding: 4, borderRadius: 13, marginBottom: 13 }}>
+          {([{ id: "today", label: "اليوم" }, { id: "next", label: "القادمة" }, { id: "past", label: "السابقة" }] as const).map((item) => <button key={item.id} onClick={() => setTab(item.id)} style={{ flex: 1, border: "none", borderRadius: 10, padding: 9, background: tab === item.id ? "white" : "transparent", color: tab === item.id ? T.brand : T.muted, boxShadow: tab === item.id ? "0 2px 8px rgba(11,37,69,.08)" : "none", fontFamily: AR, fontWeight: 800, cursor: "pointer" }}>{item.label}</button>)}
+        </div>
+
+        {rows.map((item) => <Card key={item.id} style={{ marginBottom: 10, padding: 14, borderRight: `4px solid ${item.status === "open" ? T.emerald : item.status === "done" ? T.muted : T.ai}` }}>
+          <div style={{ display: "flex", justifyContent: "space-between", gap: 10, alignItems: "flex-start" }}>
+            <div style={{ flex: 1 }}><div style={{ fontFamily: AR, fontWeight: 900, fontSize: 14 }}>{item.subject}</div><div style={{ fontFamily: AR, color: T.muted, fontSize: 12, marginTop: 4 }}>{item.teacher} · {item.room}</div></div>
+            <Chip color={item.status === "open" ? T.emerald : item.status === "done" ? T.muted : T.ai}>{item.status === "open" ? "الآن" : item.status === "done" ? "انتهت" : "قادمة"}</Chip>
+          </div>
+          <div style={{ display: "flex", gap: 8, marginTop: 11 }}><span style={{ fontFamily: AR, fontSize: 11, color: T.sub, padding: "5px 8px", borderRadius: 9, background: T.gray }}>◷ {item.day} · {item.time}</span><span style={{ fontFamily: AR, fontSize: 11, color: T.sub, padding: "5px 8px", borderRadius: 9, background: T.gray }}>{item.duration}</span></div>
+          {item.status === "open" && <button onClick={enter} style={{ width: "100%", marginTop: 10, border: "none", borderRadius: 11, padding: 9, background: T.emerald, color: "white", fontFamily: AR, fontWeight: 800, cursor: "pointer" }}>{isTeacher ? "ابدأ الآن" : "ادخل الآن"}</button>}
+        </Card>)}
+        <p style={{ fontFamily: AR, fontSize: 11, lineHeight: 1.7, color: T.muted, textAlign: "center" }}>الدخول متاح فقط في موعد الحصة. ستصلك إشعارات قبل البداية بـ 15 دقيقة.</p>
+      </div>
+    </Page>
+  )
+}
+
 function Account({ go, access }: { go: Go; access: MoreAccess }) {
   const { role } = access
   const studentNav = [
@@ -4243,6 +4483,12 @@ function Account({ go, access }: { go: Go; access: MoreAccess }) {
     add({ id: "help", group: "الدعم", g: 4, i: 1, title: "المساعدة", icon: Ic.sparkle, to: "help-center" }, true)
     add({ id: "sup", group: "الدعم", g: 4, i: 2, title: "تواصل معنا", icon: Ic.send, to: access.hasKids ? "support" : "help-center" }, access.hasKids)
   }
+
+  add({
+    id: "live-platform", group: "مباشر الآن", g: 0, i: 0,
+    title: "المنصة", sub: role === "t" ? "ابدأ حصة الرياضيات · اليوم 8:00 م" : role === "p" ? "تابع حصة أحمد · اليوم 8:00 م" : "رياضيات مع أ/ محمد · اليوم 8:00 م",
+    icon: Ic.classes, to: "live-platform", badge: "LIVE",
+  }, true)
 
   const groups = Array.from(new Map(rows.map((r) => [r.group, r.g])).entries())
     .sort((a, b) => a[1] - b[1])
@@ -4842,6 +5088,8 @@ function ParentHome({ go, kids, kidId, setKidId, hasKids }: {
         {hasKids && <div style={{ marginTop: 14 }}><ChildSwitcher kids={kids} id={kidId} onPick={setKidId} onAdd={() => go("p-add-child")}/></div>}
       </div>
       <div className="scrollbar-hide" style={{ flex: 1, overflowY: "auto", padding: "16px 20px 20px" }}>
+        <HomePackagesBanner go={go} role="p"/>
+        <CommunityFeed go={go} role="p"/>
         {!hasKids ? (
           <EmptyBlock
             title="أضف أول طالب"
@@ -6852,6 +7100,7 @@ export default function App() {
   const [hasTeacher, setHasTeacher] = useState(false)
   const [teacherEmpty, setTeacherEmpty] = useState(true)
   const [role, setRole] = useState<Role | null>(previewRole)
+  const [communityPosts, setCommunityPosts] = useState<CommunityPost[]>(INITIAL_COMMUNITY_POSTS)
   const [hasKids, setHasKids] = useState(false)
   const [kids] = useState<Kid[]>(DEMO_KIDS)
   const [kidId, setKidId] = useState("ahmed")
@@ -6918,6 +7167,10 @@ export default function App() {
     },
   ])
   const go: Go = (s) => setScreen(s)
+  const addCommunityPost = (post: CommunityPost) => setCommunityPosts((prev) => [post, ...prev])
+  const toggleCommunityLike = (id: string) => setCommunityPosts((prev) => prev.map((post) => post.id === id
+    ? { ...post, liked: !post.liked, likes: Math.max(0, post.likes + (post.liked ? -1 : 1)) }
+    : post))
   const [uniDraft, setUniDraft] = useState<UniDraft>(() => emptyUniDraft(DEFAULT_COUNTRY))
   const moreAccess = resolveMoreAccess({
     role: role ?? "s",
@@ -6967,6 +7220,7 @@ export default function App() {
   return (
     <IPhoneFrame>
       <ToastHost>
+      <CommunityCtx.Provider value={{ posts: communityPosts, addPost: addCommunityPost, toggleLike: toggleCommunityLike }}>
       <div style={{
         flex: 1, minHeight: 0, display: "flex", flexDirection: "column",
         overflow: "hidden", fontFamily: AR, background: T.card, position: "relative",
@@ -7054,6 +7308,7 @@ export default function App() {
         {screen === "s-start" && <StudentStart go={go}/>}
         {screen === "s-home" && <StudentHome go={go} hasTeacher={hasTeacher}/>}
         {screen === "online-platforms" && <OnlinePlatforms go={go} role={role}/>} 
+        {screen === "live-platform" && <LiveClassPlatform go={go} role={role}/>} 
         {screen === "u-home" && uniProfile && (
           <UniversityHome
             go={go}
@@ -7215,6 +7470,7 @@ export default function App() {
           setWalletBalance,
         }}/>
       </div>
+      </CommunityCtx.Provider>
       </ToastHost>
     </IPhoneFrame>
   )
