@@ -13,12 +13,42 @@ html, body, #root {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background: linear-gradient(160deg, #C9CEF5 0%, #DDD9F6 45%, #C5CCF4 100%);
+  background:
+    radial-gradient(circle at 18% 16%, rgba(55, 112, 176, 0.48), transparent 34%),
+    radial-gradient(circle at 84% 82%, rgba(30, 73, 125, 0.44), transparent 36%),
+    linear-gradient(145deg, #07172B 0%, #0B2545 48%, #123B73 100%);
 }
 
 body {
   font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
-  color: #1A1F36;
+  color: #0B1F3A;
+}
+
+::selection {
+  color: #FFFFFF;
+  background: #1D63A8;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.24) !important;
+  outline-offset: 2px;
 }
 
 .font-arabic { font-family: 'Cairo', sans-serif; }
@@ -31,8 +61,8 @@ body {
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
 @keyframes ai-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.28); }
-  50% { box-shadow: 0 0 0 10px rgba(124, 58, 237, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.28); }
+  50% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
 }
 
 .ai-glow { animation: ai-pulse 2s ease-in-out infinite; }

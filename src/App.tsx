@@ -46,39 +46,39 @@ const AR = "'Cairo', sans-serif"
 const LAT = "'Plus Jakarta Sans', sans-serif"
 
 const T = {
-  brand:      "#2F9E8A",
-  brandDim:   "#247A6B",
-  brandLight: "#E4F6F1",
-  brandXLight:"#F2FAF7",
-  ai:         "#0D9488",
-  aiLight:    "#CCFBF1",
-  aiXLight:   "#F0FDFA",
-  teal:       "#0E7490",
+  brand:      "#123B73",
+  brandDim:   "#0B2545",
+  brandLight: "#E7EFFA",
+  brandXLight:"#F5F8FD",
+  ai:         "#2563EB",
+  aiLight:    "#DBEAFE",
+  aiXLight:   "#EFF6FF",
+  teal:       "#0369A1",
   emerald:    "#059669",
   emeraldLt:  "#ECFDF5",
   amber:      "#D97706",
   amberLt:    "#FFFBEB",
   rose:       "#E11D48",
   roseLt:     "#FFF1F2",
-  bg:         "#F2FAF7",
+  bg:         "#F3F7FC",
   card:       "#FFFFFF",
-  text:       "#14241F",
-  sub:        "#3D554E",
-  muted:      "#6B7F78",
-  border:     "#D5EBE4",
-  gray:       "#EEF5F2",
-  gradBrand:  "linear-gradient(135deg, #2F9E8A 0%, #0D9488 100%)",
-  gradTeacher:"linear-gradient(135deg, #059669 0%, #0D9488 100%)",
-  gradAI:     "linear-gradient(135deg, #2F9E8A 0%, #0F766E 100%)",
-  gradCard:   "linear-gradient(160deg, #E4F6F1 0%, #F0FDFA 100%)",
+  text:       "#0B1F3A",
+  sub:        "#334A68",
+  muted:      "#65758B",
+  border:     "#D9E3F0",
+  gray:       "#EDF2F8",
+  gradBrand:  "linear-gradient(135deg, #0B2545 0%, #174A84 52%, #1D63A8 100%)",
+  gradTeacher:"linear-gradient(135deg, #0D315C 0%, #1769AA 100%)",
+  gradAI:     "linear-gradient(135deg, #153E75 0%, #2563EB 100%)",
+  gradCard:   "linear-gradient(160deg, #E7EFFA 0%, #F5F8FD 100%)",
 } as const
 
 // ─── Shadows ──────────────────────────────────────────────────────────────────
 const S = {
-  card:  "0 2px 16px rgba(47,158,138,0.08), 0 1px 4px rgba(0,0,0,0.04)",
-  cardHover: "0 6px 28px rgba(47,158,138,0.14), 0 2px 8px rgba(0,0,0,0.06)",
-  btn:   "0 4px 20px rgba(47,158,138,0.35)",
-  btnEm: "0 4px 20px rgba(5,150,105,0.35)",
+  card:  "0 3px 18px rgba(11,37,69,0.08), 0 1px 4px rgba(11,31,58,0.04)",
+  cardHover: "0 8px 30px rgba(18,59,115,0.15), 0 2px 8px rgba(11,31,58,0.07)",
+  btn:   "0 7px 22px rgba(18,59,115,0.30)",
+  btnEm: "0 7px 22px rgba(23,105,170,0.28)",
   float: "0 8px 40px rgba(0,0,0,0.18)",
 }
 
@@ -125,7 +125,7 @@ const Ic = {
 function LogoMark({ size = 48, light = false }: { size?: number; light?: boolean }) {
   return (
     <img
-      src="/brand/logo.png"
+      src="/brand/teac-teacher-logo.jpeg"
       alt="Teac Teacher"
       width={size}
       height={size}
@@ -138,7 +138,7 @@ function LogoMark({ size = 48, light = false }: { size?: number; light?: boolean
         objectFit: "cover",
         boxShadow: light
           ? "0 0 0 1.5px rgba(255,255,255,0.35), 0 4px 14px rgba(0,0,0,0.12)"
-          : "0 4px 16px rgba(47,158,138,0.22)",
+          : "0 4px 16px rgba(18,59,115,0.22)",
       }}
     />
   )
@@ -383,7 +383,7 @@ type Screen =
   | "t-id" | "t-review" | "t-pending" | "t-verified" | "t-failed"
   | "s-wallet" | "t-wallet" | "add-money" | "pay-ok" | "pay-fail" | "tx" | "tx-detail"
   | "withdraw" | "payout-add" | "withdraw-status" | "reports"
-  | "s-plans" | "t-plans" | "plan-compare" | "checkout" | "sub-ok" | "sub-manage" | "sub-fail"
+  | "s-plans" | "t-plans" | "plan-compare" | "checkout" | "sub-ok" | "sub-manage" | "sub-fail" | "online-platforms"
   | "ai-usage" | "ai-limit" | "ai-addon"
   | "pkg-create" | "pkg-list" | "pkg-detail"
   | "coupon" | "referral" | "refund" | "cancel-session"
@@ -1394,7 +1394,7 @@ function Splash({ go }: { go: () => void }) {
     <div onClick={go} style={{
       flex: 1, display: "flex", flexDirection: "column",
       alignItems: "center", justifyContent: "center",
-      background: "linear-gradient(145deg,#1F6B5C 0%,#2F9E8A 45%,#0D9488 100%)",
+      background: "linear-gradient(145deg,#071F3B 0%,#123B73 46%,#2563EB 100%)",
       position: "relative", overflow: "hidden", cursor: "pointer",
     }}>
       <StatusBar light/>
@@ -1414,17 +1414,13 @@ function Splash({ go }: { go: () => void }) {
         </div>
       ))}
       {/* Logo block */}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 24, marginTop: 20 }}>
-        <div style={{ padding: 10, borderRadius: 36, background: "rgba(255,255,255,0.12)", backdropFilter: "blur(12px)", border: "1px solid rgba(255,255,255,0.22)", boxShadow: "0 12px 40px rgba(0,0,0,0.15)" }}>
-          <LogoMark size={88} light/>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20, marginTop: 14 }}>
+        <div style={{ padding: 7, borderRadius: 42, background: "linear-gradient(145deg,rgba(99,215,255,.55),rgba(255,255,255,.08))", backdropFilter: "blur(16px)", border: "1px solid rgba(132,226,255,0.7)", boxShadow: "0 22px 65px rgba(0,9,28,.42), 0 0 42px rgba(38,194,255,.2)" }}>
+          <LogoMark size={176} light/>
         </div>
-        <div style={{ textAlign: "center" }}>
-          <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 44, fontWeight: 900, color: "white", letterSpacing: -1.5, lineHeight: 1 }}>TEAC</div>
-          <div style={{ fontFamily: "'Plus Jakarta Sans',sans-serif", fontSize: 18, fontWeight: 300, color: "rgba(255,255,255,0.6)", letterSpacing: 4, marginTop: 2 }}>TEACHER</div>
-        </div>
-        <div style={{ textAlign: "center", marginTop: 4, padding: "10px 24px", borderRadius: 100, background: "rgba(255,255,255,0.1)", backdropFilter: "blur(8px)", border: "1px solid rgba(255,255,255,0.15)" }}>
+        <div style={{ textAlign: "center", padding: "11px 25px", borderRadius: 100, background: "rgba(255,255,255,0.1)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.18)" }}>
           <p style={{ margin: 0, fontFamily: "'Cairo', sans-serif", fontSize: 16, color: "rgba(255,255,255,0.9)", fontWeight: 500 }}>
-            معلمك الذكي في كل خطوة
+            تعلّم أذكى · درّس أفضل · تقدّم أسرع
           </p>
         </div>
       </div>
@@ -1442,22 +1438,22 @@ function OnboardArt({ slide }: { slide: number }) {
     return (
       <svg viewBox="0 0 390 360" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
         <defs>
-          <linearGradient id="oa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#0D9488"/><stop offset="100%" stopColor="#2F9E8A"/></linearGradient>
-          <filter id="os1"><feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#2F9E8A" floodOpacity=".22"/></filter>
+          <linearGradient id="oa1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#2563EB"/><stop offset="100%" stopColor="#123B73"/></linearGradient>
+          <filter id="os1"><feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#123B73" floodOpacity=".22"/></filter>
         </defs>
-        <circle cx="196" cy="168" r="118" fill="#0D9488" opacity=".08"/>
-        <circle cx="196" cy="168" r="78" fill="#0D9488" opacity=".10"/>
+        <circle cx="196" cy="168" r="118" fill="#2563EB" opacity=".08"/>
+        <circle cx="196" cy="168" r="78" fill="#2563EB" opacity=".10"/>
         <rect x="86" y="92" width="168" height="196" rx="28" fill="white" filter="url(#os1)"/>
-        <rect x="102" y="112" width="136" height="18" rx="9" fill="#F0FDFA"/>
-        <rect x="102" y="142" width="108" height="10" rx="5" fill="#EDE9FE"/>
-        <rect x="102" y="160" width="124" height="10" rx="5" fill="#EDE9FE"/>
-        <rect x="102" y="178" width="88" height="10" rx="5" fill="#EDE9FE"/>
+        <rect x="102" y="112" width="136" height="18" rx="9" fill="#EFF6FF"/>
+        <rect x="102" y="142" width="108" height="10" rx="5" fill="#DCE8F7"/>
+        <rect x="102" y="160" width="124" height="10" rx="5" fill="#DCE8F7"/>
+        <rect x="102" y="178" width="88" height="10" rx="5" fill="#DCE8F7"/>
         <rect x="102" y="214" width="136" height="48" rx="16" fill="url(#oa1)"/>
         <circle cx="278" cy="118" r="36" fill="url(#oa1)"/>
         <path d="M278 102l3.2 10.4 10.4 3.2-10.4 3.2L278 129l-3.2-10.2-10.4-3.2 10.4-3.2Z" fill="white"/>
-        <circle cx="92" cy="236" r="22" fill="#E4F6F1"/>
-        <circle cx="92" cy="228" r="9" fill="#2F9E8A"/>
-        <ellipse cx="92" cy="248" rx="12" ry="8" fill="#2F9E8A" opacity=".35"/>
+        <circle cx="92" cy="236" r="22" fill="#E7EFFA"/>
+        <circle cx="92" cy="228" r="9" fill="#123B73"/>
+        <ellipse cx="92" cy="248" rx="12" ry="8" fill="#123B73" opacity=".35"/>
       </svg>
     )
   }
@@ -1465,37 +1461,37 @@ function OnboardArt({ slide }: { slide: number }) {
     return (
       <svg viewBox="0 0 390 360" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
         <defs>
-          <linearGradient id="oa2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor="#0891B2"/><stop offset="100%" stopColor="#2F9E8A"/></linearGradient>
-          <filter id="os2"><feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#0891B2" floodOpacity=".2"/></filter>
+          <linearGradient id="oa2" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stopColor="#1769AA"/><stop offset="100%" stopColor="#123B73"/></linearGradient>
+          <filter id="os2"><feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#1769AA" floodOpacity=".2"/></filter>
         </defs>
-        <circle cx="196" cy="168" r="118" fill="#0891B2" opacity=".08"/>
+        <circle cx="196" cy="168" r="118" fill="#1769AA" opacity=".08"/>
         <rect x="78" y="108" width="234" height="168" rx="28" fill="white" filter="url(#os2)"/>
-        <circle cx="196" cy="168" r="54" fill="none" stroke="#E4F6F1" strokeWidth="14"/>
+        <circle cx="196" cy="168" r="54" fill="none" stroke="#E7EFFA" strokeWidth="14"/>
         <circle cx="196" cy="168" r="54" fill="none" stroke="url(#oa2)" strokeWidth="14" strokeLinecap="round" strokeDasharray="250" strokeDashoffset="70" transform="rotate(-90 196 168)"/>
-        <text x="196" y="176" textAnchor="middle" fontSize="22" fontWeight="800" fill="#2F9E8A" fontFamily="Plus Jakarta Sans,sans-serif">72%</text>
-        <rect x="108" y="248" width="18" height="36" rx="6" fill="#C7D2FE"/>
-        <rect x="136" y="232" width="18" height="52" rx="6" fill="#A5B4FC"/>
-        <rect x="164" y="218" width="18" height="66" rx="6" fill="#818CF8"/>
-        <rect x="192" y="208" width="18" height="76" rx="6" fill="#2F9E8A"/>
-        <rect x="220" y="224" width="18" height="60" rx="6" fill="#0D9488"/>
-        <rect x="248" y="240" width="18" height="44" rx="6" fill="#C4B5FD"/>
+        <text x="196" y="176" textAnchor="middle" fontSize="22" fontWeight="800" fill="#123B73" fontFamily="Plus Jakarta Sans,sans-serif">72%</text>
+        <rect x="108" y="248" width="18" height="36" rx="6" fill="#BFDBFE"/>
+        <rect x="136" y="232" width="18" height="52" rx="6" fill="#93C5FD"/>
+        <rect x="164" y="218" width="18" height="66" rx="6" fill="#60A5FA"/>
+        <rect x="192" y="208" width="18" height="76" rx="6" fill="#123B73"/>
+        <rect x="220" y="224" width="18" height="60" rx="6" fill="#2563EB"/>
+        <rect x="248" y="240" width="18" height="44" rx="6" fill="#93C5FD"/>
       </svg>
     )
   }
   return (
     <svg viewBox="0 0 390 360" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
       <defs>
-        <linearGradient id="oa0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#2F9E8A"/><stop offset="100%" stopColor="#0D9488"/></linearGradient>
-        <filter id="os0"><feDropShadow dx="0" dy="16" stdDeviation="18" floodColor="#2F9E8A" floodOpacity=".24"/></filter>
+        <linearGradient id="oa0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#123B73"/><stop offset="100%" stopColor="#2563EB"/></linearGradient>
+        <filter id="os0"><feDropShadow dx="0" dy="16" stdDeviation="18" floodColor="#123B73" floodOpacity=".24"/></filter>
       </defs>
-      <circle cx="196" cy="170" r="126" fill="#2F9E8A" opacity=".07"/>
-      <circle cx="196" cy="170" r="86" fill="#0D9488" opacity=".08"/>
+      <circle cx="196" cy="170" r="126" fill="#123B73" opacity=".07"/>
+      <circle cx="196" cy="170" r="86" fill="#2563EB" opacity=".08"/>
       <g filter="url(#os0)">
-        <rect x="118" y="86" width="92" height="118" rx="14" fill="#E4F6F1" transform="rotate(-8 164 145)"/>
+        <rect x="118" y="86" width="92" height="118" rx="14" fill="#E7EFFA" transform="rotate(-8 164 145)"/>
         <rect x="176" y="80" width="96" height="124" rx="14" fill="white" transform="rotate(7 224 142)"/>
-        <rect x="186" y="96" width="64" height="8" rx="4" fill="#C7D2FE" transform="rotate(7 218 100)"/>
-        <rect x="186" y="114" width="52" height="8" rx="4" fill="#DDD6FE" transform="rotate(7 212 118)"/>
-        <rect x="186" y="132" width="58" height="8" rx="4" fill="#C7D2FE" transform="rotate(7 215 136)"/>
+        <rect x="186" y="96" width="64" height="8" rx="4" fill="#BFDBFE" transform="rotate(7 218 100)"/>
+        <rect x="186" y="114" width="52" height="8" rx="4" fill="#DCE8F7" transform="rotate(7 212 118)"/>
+        <rect x="186" y="132" width="58" height="8" rx="4" fill="#BFDBFE" transform="rotate(7 215 136)"/>
       </g>
       <g transform="translate(154 168)">
         <path d="M40 8 L72 20 L40 8 L8 20 Z" fill="#1A1F36"/>
@@ -1507,7 +1503,7 @@ function OnboardArt({ slide }: { slide: number }) {
       <circle cx="86" cy="228" r="28" fill="url(#oa0)"/>
       <circle cx="86" cy="220" r="11" fill="white" opacity=".9"/>
       <ellipse cx="86" cy="242" rx="16" ry="10" fill="white" opacity=".55"/>
-      <circle cx="304" cy="236" r="28" fill="#0D9488"/>
+      <circle cx="304" cy="236" r="28" fill="#2563EB"/>
       <path d="M304 222 l4 12 12 4 -12 4 -4 12 -4-12 -12-4 12-4 Z" fill="white"/>
     </svg>
   )
@@ -1541,7 +1537,7 @@ function Onboard({ go, goLogin }: { go: () => void; goLogin: () => void }) {
       <StatusBar/>
       <div style={{
         flex: 1, minHeight: 0, position: "relative",
-        background: "radial-gradient(ellipse at 50% 40%, #E8EBFF 0%, #F4F0FF 55%, #FFFFFF 100%)",
+        background: "radial-gradient(ellipse at 50% 40%, #DCEBFA 0%, #F3F7FC 58%, #FFFFFF 100%)",
       }}>
         <button onClick={goLogin} style={{
           position: "absolute", top: 54, left: 8, zIndex: 5,
@@ -1558,7 +1554,7 @@ function Onboard({ go, goLogin }: { go: () => void; goLogin: () => void }) {
 
       <div style={{
         flexShrink: 0, background: T.card, borderRadius: "28px 28px 0 0",
-        boxShadow: "0 -12px 40px rgba(47,158,138,0.08)",
+        boxShadow: "0 -12px 40px rgba(18,59,115,0.10)",
         padding: "20px 24px 34px",
         display: "flex", flexDirection: "column", gap: 0,
       }}>
@@ -1566,7 +1562,7 @@ function Onboard({ go, goLogin }: { go: () => void; goLogin: () => void }) {
           {slides.map((_, i) => (
             <button key={i} onClick={() => setSlide(i)} style={{
               width: i === slide ? 22 : 8, height: 8, borderRadius: 4, border: "none", padding: 0,
-              background: i === slide ? s.accent : "#D5EBE4", cursor: "pointer",
+              background: i === slide ? s.accent : "#D9E3F0", cursor: "pointer",
             }}/>
           ))}
         </div>
@@ -1660,7 +1656,7 @@ function RoleSelect({ goStudent, goTeacher, goParent, goTrainee }: {
     { id: "s" as const, icon: Ic.book, title: "طالب", desc: "اتعلم، تابع تقدمك، احجز مع مدرس واستخدم المعلم الذكي.", color: T.brand, grad: T.gradBrand },
     { id: "tr" as const, icon: Ic.robot, title: "متدرّب", desc: "اشترك في كورسات مسجّلة وجلسات Live من مدربين عبر الدول العربية.", color: T.ai, grad: T.gradAI },
     { id: "t" as const, icon: Ic.classes, title: "مدرس / مدرب", desc: "حصص أو كورسات: أدر طلبتك، دروسك، حجوزاتك وأرباحك.", color: T.emerald, grad: T.gradTeacher },
-    { id: "p" as const, icon: Ic.family, title: "ولي أمر", desc: "تابع أولادك، مستواهم الدراسي، حجوزاتهم ومدفوعاتهم من مكان واحد.", color: T.teal, grad: "linear-gradient(135deg, #0891B2 0%, #2F9E8A 100%)" },
+    { id: "p" as const, icon: Ic.family, title: "ولي أمر", desc: "تابع أولادك، مستواهم الدراسي، حجوزاتهم ومدفوعاتهم من مكان واحد.", color: T.teal, grad: "linear-gradient(135deg, #1769AA 0%, #123B73 100%)" },
   ]
   const goSel = () => {
     if (sel === "t") goTeacher()
@@ -1709,8 +1705,8 @@ function RoleSelect({ goStudent, goTeacher, goParent, goTrainee }: {
       <div style={{ padding: "12px 20px 28px", flexShrink: 0 }}>
         <Btn onClick={goSel} style={
           sel === "t" ? { background: T.gradTeacher, boxShadow: S.btnEm }
-          : sel === "p" ? { background: "linear-gradient(135deg,#0891B2,#2F9E8A)", boxShadow: "0 4px 20px rgba(8,145,178,.35)" }
-          : sel === "tr" ? { background: T.gradAI, boxShadow: "0 4px 20px rgba(13,148,136,.35)" }
+          : sel === "p" ? { background: "linear-gradient(135deg,#1769AA,#123B73)", boxShadow: "0 4px 20px rgba(18,59,115,.30)" }
+          : sel === "tr" ? { background: T.gradAI, boxShadow: "0 4px 20px rgba(37,99,235,.30)" }
           : undefined
         }>
           {sel ? "متابعة" : "اختر دورك للمتابعة"}
@@ -1793,8 +1789,27 @@ function StudentHome({ go, hasTeacher }: { go: Go; hasTeacher: boolean }) {
           <QuickTile label="المهام" sub="واجب + حصة" onClick={() => go("tasks")} color={T.amber}/>
         </div>
 
+        <Card
+          onClick={() => go("online-platforms")}
+          style={{
+            marginBottom: 16, padding: "18px", color: "white", overflow: "hidden",
+            background: "linear-gradient(135deg,#071F3B 0%,#123B73 58%,#1D63A8 100%)",
+            border: "1px solid rgba(77,191,255,.32)", position: "relative",
+          }}
+        >
+          <div style={{ position: "absolute", width: 120, height: 120, borderRadius: "50%", background: "rgba(69,190,255,.14)", left: -35, top: -48 }}/>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, position: "relative" }}>
+            <LogoMark size={58} light/>
+            <div style={{ flex: 1 }}>
+              <Chip color="#5ED6FF" filled>جديد</Chip>
+              <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 17, marginTop: 8 }}>منصات التعلّم الأونلاين</div>
+              <div style={{ fontFamily: AR, fontSize: 12, color: "rgba(255,255,255,.78)", marginTop: 3 }}>Live · كورسات مسجلة · AI — الأسعار تبدأ من 89 ج.م</div>
+            </div>
+          </div>
+        </Card>
+
         <HomeSection title="كمّل تعلمك">
-          <Card style={{ background: "linear-gradient(145deg,#EEF0FE 0%,white 80%)", border: `1px solid ${T.border}` }}>
+          <Card style={{ background: "linear-gradient(145deg,#EAF2FB 0%,white 80%)", border: `1px solid ${T.border}` }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 12 }}>
               <div>
                 <div style={{ fontSize: 11, color: T.muted, fontFamily: AR, marginBottom: 3 }}>آخر درس</div>
@@ -2160,7 +2175,7 @@ function StudentProfile({ onBack }: { onBack: () => void }) {
         </div>
 
         {/* AI insight */}
-        <div style={{ borderRadius: 18, padding: "16px 16px", marginBottom: 14, background: "linear-gradient(135deg,#EEF0FE 0%,#F5F0FF 100%)", border: `1.5px solid ${T.ai}20` }}>
+        <div style={{ borderRadius: 18, padding: "16px 16px", marginBottom: 14, background: "linear-gradient(135deg,#EAF2FB 0%,#F5F8FD 100%)", border: `1.5px solid ${T.ai}20` }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 10 }}>
             <span style={{ color: T.ai, width: 15, height: 15, display: "flex" }}>{Ic.sparkle}</span>
             <span style={{ fontSize: 13, fontWeight: 800, color: T.ai, fontFamily: "'Cairo', sans-serif" }}>تحليل المعلم الذكي</span>
@@ -4102,6 +4117,7 @@ function Account({ go, access }: { go: Go; access: MoreAccess }) {
       add({ id: "uni", group: "دراستي", g: 1, i: 1, title: "الجامعة والكلية", sub: access.uniLabel, icon: Ic.classes, to: "u-edit" }, true)
       add({ id: "courses", group: "دراستي", g: 1, i: 2, title: "موادي", icon: Ic.book, to: "u-home" }, true)
       add({ id: "mkt-courses", group: "دراستي", g: 1, i: 7, title: "سوق الكورسات", sub: "مسجّل + Live", icon: Ic.classes, to: "courses" }, FEATURES.courses)
+      add({ id: "platforms", group: "دراستي", g: 1, i: 8, title: "منصات أونلاين", sub: "الباقات والأسعار", icon: Ic.sparkle, to: "online-platforms" }, true)
       add({ id: "progress", group: "دراستي", g: 1, i: 3, title: "تقدمي", icon: Ic.task, to: "u-home" }, true)
       add({ id: "files", group: "دراستي", g: 1, i: 4, title: "ملفاتي", icon: Ic.attach, to: "u-course" }, true)
       add({ id: "ai", group: "دراستي", g: 1, i: 5, title: "المعلم الذكي", icon: Ic.robot, to: "ai-chat" }, true)
@@ -4129,6 +4145,7 @@ function Account({ go, access }: { go: Go; access: MoreAccess }) {
       add({ id: "chat", group: "التعلم", g: 1, i: 6, title: "المحادثات", icon: Ic.send, to: "chats" }, access.chat)
       add({ id: "pkgs", group: "التعلم", g: 1, i: 7, title: "باقاتي", icon: Ic.classes, to: "s-pkgs" }, access.hasPackage)
       add({ id: "mkt-courses", group: "التعلم", g: 1, i: 8, title: "الكورسات", sub: "مسجّل + Live", icon: Ic.book, to: "courses" }, FEATURES.courses)
+      add({ id: "platforms", group: "التعلم", g: 1, i: 9, title: "منصات أونلاين", sub: "باقات تبدأ من 89 ج.م", icon: Ic.sparkle, to: "online-platforms" }, true)
       add({ id: "wallet", group: "المدفوعات", g: 2, i: 1, title: "المحفظة", value: "180 ج.م", icon: Ic.wallet, to: "s-wallet" }, access.wallet)
       add({ id: "tx", group: "المدفوعات", g: 2, i: 2, title: "المعاملات", icon: Ic.task, to: "tx" }, access.pay)
       add({ id: "pm", group: "المدفوعات", g: 2, i: 3, title: "طرق الدفع", icon: Ic.wallet, to: "pay-methods" }, access.pay)
@@ -4151,6 +4168,7 @@ function Account({ go, access }: { go: Go; access: MoreAccess }) {
     add({ id: "certs", group: "التدريب", g: 1, i: 4, title: "شهاداتي", icon: Ic.sparkle, to: "tr-certificate" }, true)
     add({ id: "lives", group: "التدريب", g: 1, i: 5, title: "جلسات Live", icon: Ic.sparkle, to: "tr-lives" }, true)
     add({ id: "ai", group: "التدريب", g: 1, i: 6, title: "المعلم الذكي", icon: Ic.robot, to: "ai-chat" }, true)
+    add({ id: "platforms", group: "التدريب", g: 1, i: 7, title: "منصات أونلاين", sub: "Live + مسجل + AI", icon: Ic.sparkle, to: "online-platforms" }, true)
     add({ id: "wallet", group: "المدفوعات", g: 2, i: 1, title: "المحفظة", icon: Ic.wallet, to: "s-wallet" }, access.wallet)
     add({ id: "tx", group: "المدفوعات", g: 2, i: 2, title: "المعاملات", icon: Ic.task, to: "tx" }, access.pay)
     add({ id: "sub", group: "المدفوعات", g: 2, i: 3, title: "اشتراكي", icon: Ic.sparkle, to: "s-plans" }, true)
@@ -4174,6 +4192,7 @@ function Account({ go, access }: { go: Go; access: MoreAccess }) {
     add({ id: "live", group: "التدريس", g: teachG, i: 9, title: "البث المباشر", icon: Ic.sparkle, to: "lives" }, access.live)
     add({ id: "pkgs", group: "التدريس", g: teachG, i: 10, title: "باقاتي", icon: Ic.classes, to: "pkg-sales" }, access.sellPackages)
     add({ id: "t-courses", group: "التدريس", g: teachG, i: 11, title: "كورساتي", sub: "إنشاء وإدارة", icon: Ic.book, to: "t-courses" }, access.teachCourses || FEATURES.courses)
+    add({ id: "platforms", group: "التدريس", g: teachG, i: 12, title: "منصات أونلاين", sub: "البث والكورسات والاشتراكات", icon: Ic.sparkle, to: "online-platforms" }, true)
     add({ id: "earn", group: "المالية", g: moneyG, i: 1, title: "أرباحي", icon: Ic.wallet, to: "t-finance" }, access.withdraw)
     add({ id: "tx", group: "المالية", g: moneyG, i: 2, title: "المعاملات", icon: Ic.task, to: "t-tx" }, access.withdraw)
     add({ id: "wo", group: "المالية", g: moneyG, i: 3, title: "طرق السحب", icon: Ic.wallet, to: "payout-add" }, access.withdraw)
@@ -4201,6 +4220,7 @@ function Account({ go, access }: { go: Go; access: MoreAccess }) {
     add({ id: "pay", group: "المالية", g: 2, i: 1, title: "المدفوعات", icon: Ic.wallet, to: "p-pay" }, access.childFinance)
     add({ id: "tx", group: "المالية", g: 2, i: 2, title: "المعاملات", icon: Ic.task, to: "p-tx" }, access.childFinance)
     add({ id: "sub", group: "المالية", g: 2, i: 3, title: "الاشتراكات", icon: Ic.sparkle, to: "p-subs" }, access.childFinance)
+    add({ id: "platforms", group: "المالية", g: 2, i: 6, title: "منصات أونلاين", sub: "الباقات والأسعار", icon: Ic.classes, to: "online-platforms" }, true)
     add({ id: "inv", group: "المالية", g: 2, i: 4, title: "الفواتير", icon: Ic.book, to: "invoices" }, access.childFinance)
     add({ id: "wal", group: "المالية", g: 2, i: 5, title: "المحفظة العائلية", value: "2,400 ج.م", icon: Ic.wallet, to: "p-wallet" }, access.wallet)
     add({ id: "profile", group: "الحساب", g: 3, i: 1, title: "الملف الشخصي", icon: Ic.user, to: "edit-profile" }, true)
@@ -6536,29 +6556,112 @@ function Withdraw({ go, verified }: { go: Go; verified: boolean }) {
 function Plans({ go, teacher, plan }: { go: Go; teacher: boolean; plan: PlanId }) {
   const [yr, setYr] = useState(false)
   const plans = teacher ? [
-    { n: "Teacher Free", f: "فصول محدودة · طلاب محدودون · رصيد AI أساسي", cta: plan === "free" ? "خطتك الحالية" : "اختيار" },
-    { n: "Teacher Pro", f: "مساعد متقدم · تحليلات · تقارير", cta: plan === "pro" ? "خطتك الحالية" : "اشترك الآن", best: true },
-    { n: "Teacher Business", f: "سعة أكبر · دعم مميز · إدارة أوسع", cta: "اشترك الآن" },
+    { n: "Teacher Free", month: 0, year: 0, features: ["فصل واحد", "حتى 20 طالب", "رصيد AI أساسي"], cta: plan === "free" ? "خطتك الحالية" : "اختيار" },
+    { n: "Teacher Pro", month: 149, year: 1490, features: ["فصول وطلاب أكثر", "تحليلات وتقارير متقدمة", "إنشاء باقات وبث مباشر"], cta: plan === "pro" ? "خطتك الحالية" : "اشترك الآن", best: true },
+    { n: "Teacher Business", month: 299, year: 2990, features: ["سعة موسعة", "تقارير مالية احترافية", "دعم أولوية"], cta: "اشترك الآن" },
   ] : [
-    { n: "مجانية", f: "انضم لفصول · واجبات · استخدام AI محدود", cta: plan === "free" ? "خطتك الحالية" : "اختيار" },
-    { n: "Student Plus", f: "تحليلات أعمق · رصيد AI أعلى · خطط مذاكرة", cta: plan === "plus" ? "خطتك الحالية" : "اشترك الآن", best: true },
-    { n: "Student Premium", f: "رصيد AI أعلى وفق سياسة الاستخدام العادل", cta: plan === "pro" ? "خطتك الحالية" : "اشترك الآن" },
+    { n: "مجانية", month: 0, year: 0, features: ["الانضمام للفصول", "الواجبات والمتابعة", "استخدام AI محدود"], cta: plan === "free" ? "خطتك الحالية" : "اختيار" },
+    { n: "Student Plus", month: 89, year: 890, features: ["رصيد AI أعلى", "تحليلات تقدم أعمق", "خطط مذاكرة ذكية"], cta: plan === "plus" ? "خطتك الحالية" : "اشترك الآن", best: true },
+    { n: "Student Premium", month: 179, year: 1790, features: ["كل مزايا Plus", "رصيد AI موسّع", "أولوية في الجلسات المباشرة"], cta: plan === "pro" ? "خطتك الحالية" : "اشترك الآن" },
   ]
   return (
     <Page title={teacher?"خطط المدرسين":"خطط الطالب"} onBack={() => go(teacher?"t-account":"s-account")}>
+      <div style={{ padding: "16px", borderRadius: 20, background: T.gradBrand, color: "white", marginBottom: 14 }}>
+        <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 19 }}>اشتراك واضح بدون مفاجآت</div>
+        <div style={{ fontFamily: AR, fontSize: 13, color: "rgba(255,255,255,.78)", marginTop: 4 }}>شاهد السعر والمزايا قبل اختيار أي خطة، ويمكنك إلغاء التجديد التلقائي.</div>
+      </div>
       <div style={{ display: "flex", background: T.gray, borderRadius: 12, padding: 4, marginBottom: 16 }}>
         <button onClick={() => setYr(false)} style={{ flex: 1, padding: 10, border: "none", borderRadius: 10, background: !yr?"white":"transparent", fontFamily: AR, fontWeight: 800 }}>شهري</button>
-        <button onClick={() => setYr(true)} style={{ flex: 1, padding: 10, border: "none", borderRadius: 10, background: yr?"white":"transparent", fontFamily: AR, fontWeight: 800 }}>سنوي · وفّر</button>
+        <button onClick={() => setYr(true)} style={{ flex: 1, padding: 10, border: "none", borderRadius: 10, background: yr?"white":"transparent", color: yr?T.brand:T.muted, fontFamily: AR, fontWeight: 800 }}>سنوي · شهران مجانًا</button>
       </div>
-      {plans.map((p) => (
-        <Card key={p.n} style={{ marginBottom: 10, border: p.best ? `1.5px solid ${T.brand}` : undefined }} onClick={() => p.cta!=="خطتك الحالية" && go("checkout")}>
-          {p.best && <Chip filled>الأكثر اختياراً</Chip>}
-          <div style={{ fontFamily: AR, fontWeight: 800, fontSize: 16, margin: "8px 0 4px" }}>{p.n}</div>
-          <div style={{ fontFamily: AR, color: T.sub, fontSize: 13 }}>{p.f}{yr ? " · وفّر مع السنوي" : ""}</div>
-          <div style={{ fontFamily: AR, fontWeight: 700, color: T.brand, marginTop: 8 }}>{p.cta}</div>
+      {plans.map((p) => {
+        const price = yr ? p.year : p.month
+        return (
+          <Card key={p.n} style={{ marginBottom: 12, padding: "18px", border: p.best ? `2px solid ${T.brand}` : `1px solid ${T.border}`, position: "relative" }} onClick={() => p.cta!=="خطتك الحالية" && go("checkout")}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
+              <div>
+                {p.best && <Chip filled>الأكثر اختياراً</Chip>}
+                <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 17, marginTop: p.best ? 9 : 0 }}>{p.n}</div>
+              </div>
+              {price === 0 ? (
+                <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 22, color: T.brand }}>مجاني</div>
+              ) : (
+                <div style={{ textAlign: "left" }}>
+                  <div style={{ fontFamily: LAT, fontWeight: 900, fontSize: 25, color: T.brand, lineHeight: 1 }}>{price.toLocaleString()} ج.م</div>
+                  <div style={{ fontFamily: AR, color: T.muted, fontSize: 11, marginTop: 4 }}>{yr ? "سنوياً" : "شهرياً"}</div>
+                </div>
+              )}
+            </div>
+            <div style={{ height: 1, background: T.border, margin: "14px 0 11px" }}/>
+            {p.features.map((feature) => (
+              <div key={feature} style={{ display: "flex", alignItems: "center", gap: 7, marginTop: 7, fontFamily: AR, color: T.sub, fontSize: 13 }}>
+                <span style={{ width: 16, height: 16, color: T.emerald, display: "flex" }}>{Ic.check}</span>{feature}
+              </div>
+            ))}
+            <div style={{ fontFamily: AR, fontWeight: 800, color: p.cta === "خطتك الحالية" ? T.muted : T.brand, marginTop: 14 }}>{p.cta}</div>
+          </Card>
+        )
+      })}
+      <Btn variant="ghost" onClick={() => go("plan-compare")}>مقارنة الخطط</Btn>
+    </Page>
+  )
+}
+
+function OnlinePlatforms({ go, role }: { go: Go; role: Role | null }) {
+  const [tab, setTab] = useState("الكل")
+  const back: Screen = role === "t" ? "t-account" : role === "p" ? "p-more" : role === "tr" ? "tr-home" : "s-home"
+  const planTarget: Screen = role === "t" ? "t-plans" : "s-plans"
+  const platforms = [
+    { name: "TEAC Live", kind: "مباشر", icon: "LIVE", desc: "حصص وجلسات تفاعلية مباشرة مع مدرسين ومدربين موثّقين.", price: "من 120 ج.م", unit: "للجلسة", color: "#0EA5E9", to: role === "t" ? "lives" as Screen : role === "tr" ? "tr-lives" as Screen : "find" as Screen },
+    { name: "TEAC Courses", kind: "مسجل", icon: "PLAY", desc: "كورسات مسجّلة، ملفات، اختبارات وشهادة إتمام في مكان واحد.", price: "من 299 ج.م", unit: "للكورس", color: T.brand, to: "courses" as Screen },
+    { name: "TEAC AI", kind: "ذكاء اصطناعي", icon: "AI", desc: "شرح فوري، حل تدريجي، خطط مذاكرة وتحليل لمستوى التقدم.", price: "89 ج.م", unit: "شهرياً", color: T.ai, to: planTarget },
+  ]
+  const visible = tab === "الكل" ? platforms : platforms.filter((p) => p.kind === tab)
+  return (
+    <Page title="منصات أونلاين" onBack={() => go(back)}>
+      <div style={{ borderRadius: 24, padding: "20px", background: "linear-gradient(145deg,#071F3B,#123B73 58%,#1D63A8)", color: "white", marginBottom: 16, position: "relative", overflow: "hidden" }}>
+        <div style={{ position: "absolute", width: 150, height: 150, borderRadius: "50%", background: "rgba(63,202,255,.12)", left: -45, top: -65 }}/>
+        <div style={{ display: "flex", alignItems: "center", gap: 13, position: "relative" }}>
+          <LogoMark size={68} light/>
+          <div>
+            <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 20 }}>كل طرق التعلّم في مكان واحد</div>
+            <div style={{ fontFamily: AR, fontSize: 13, color: "rgba(255,255,255,.75)", lineHeight: 1.7 }}>اختر مباشر أو مسجّل أو AI، وشاهد السعر قبل الاشتراك.</div>
+          </div>
+        </div>
+      </div>
+
+      <div style={{ display: "flex", gap: 7, overflowX: "auto", marginBottom: 14, paddingBottom: 2 }}>
+        {["الكل","مباشر","مسجل","ذكاء اصطناعي"].map((item) => (
+          <Chip key={item} filled={tab === item} onClick={() => setTab(item)}>{item}</Chip>
+        ))}
+      </div>
+
+      {visible.map((platform) => (
+        <Card key={platform.name} style={{ marginBottom: 12, padding: "17px", border: `1px solid ${platform.color}25` }}>
+          <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+            <div style={{ width: 52, height: 52, borderRadius: 16, background: platform.color + "14", color: platform.color, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: LAT, fontWeight: 900, fontSize: 12, flexShrink: 0 }}>{platform.icon}</div>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center" }}>
+                <div style={{ fontFamily: LAT, fontWeight: 900, color: T.text }}>{platform.name}</div>
+                <Chip color={platform.color}>{platform.kind}</Chip>
+              </div>
+              <p style={{ fontFamily: AR, fontSize: 13, lineHeight: 1.7, color: T.muted, margin: "7px 0 12px" }}>{platform.desc}</p>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 10 }}>
+                <div>
+                  <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 19, color: platform.color }}>{platform.price}</div>
+                  <div style={{ fontFamily: AR, fontSize: 11, color: T.muted }}>{platform.unit}</div>
+                </div>
+                <button onClick={() => go(platform.to)} style={{ border: "none", borderRadius: 12, padding: "10px 15px", background: platform.color, color: "white", fontFamily: AR, fontWeight: 800, cursor: "pointer" }}>عرض الباقات</button>
+              </div>
+            </div>
+          </div>
         </Card>
       ))}
-      <Btn variant="ghost" onClick={() => go("plan-compare")}>مقارنة الخطط</Btn>
+
+      <Card style={{ background: T.brandXLight, border: `1px solid ${T.border}` }} onClick={() => go(planTarget)}>
+        <div style={{ fontFamily: AR, fontWeight: 900 }}>قارن اشتراكات TEAC</div>
+        <div style={{ fontFamily: AR, color: T.muted, fontSize: 13, marginTop: 4 }}>خطط شهرية وسنوية تبدأ من 89 ج.م مع عرض كل المزايا بوضوح.</div>
+      </Card>
     </Page>
   )
 }
@@ -6642,7 +6745,7 @@ function IPhoneFrame({ children }: { children: ReactNode }) {
     <div ref={stageRef} style={{
       width: "100%", height: "100%", minHeight: "100dvh",
       display: "flex", alignItems: "center", justifyContent: "center",
-      background: "linear-gradient(165deg, #D5D9F6 0%, #E8E6F8 48%, #CDD3F5 100%)",
+      background: "radial-gradient(circle at 20% 18%, #244F80 0%, transparent 34%), linear-gradient(155deg, #07172B 0%, #0B2545 50%, #123B73 100%)",
       padding: 20, overflow: "hidden", boxSizing: "border-box",
     }}>
       <div style={{ width: 414 * scale, height: 868 * scale, position: "relative", flexShrink: 0 }}>
@@ -6652,7 +6755,7 @@ function IPhoneFrame({ children }: { children: ReactNode }) {
           transform: `scale(${scale})`,
           transformOrigin: "top left",
         }}>
-          <div style={{
+          <div id="phone-device" style={{
             position: "relative",
             width: 414,
             height: 868,
@@ -6660,7 +6763,7 @@ function IPhoneFrame({ children }: { children: ReactNode }) {
             borderRadius: 62,
             padding: 12,
             boxShadow: [
-              "0 24px 48px rgba(40,48,90,0.22)",
+              "0 28px 60px rgba(1,10,24,0.42)",
               "0 6px 16px rgba(0,0,0,0.16)",
               "inset 0 1px 0 rgba(255,255,255,0.22)",
             ].join(","),
