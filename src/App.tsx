@@ -439,6 +439,17 @@ const DEMO_KIDS: Kid[] = [
 
 type PlanId = "free" | "plus" | "pro"
 
+type BillingCycle = "month" | "year"
+
+type SubscriptionOffer = {
+  id: PlanId
+  name: string
+  price: number
+  cycle: BillingCycle
+  teacher: boolean
+  saving?: string
+}
+
 const FEATURES = {
   wallet: true,
   packages: true,
@@ -1394,12 +1405,12 @@ function Splash({ go }: { go: () => void }) {
     <div onClick={go} style={{
       flex: 1, display: "flex", flexDirection: "column",
       alignItems: "center", justifyContent: "center",
-      background: "linear-gradient(145deg,#071F3B 0%,#123B73 46%,#2563EB 100%)",
+      background: "radial-gradient(circle at 50% 42%,#174C88 0%,#0A2B54 38%,#04152B 100%)",
       position: "relative", overflow: "hidden", cursor: "pointer",
     }}>
       <StatusBar light/>
       {/* Decorative rings */}
-      {[160,250,340].map((r,i) => (
+      {[190,290,390].map((r,i) => (
         <div key={r} style={{ position: "absolute", width: r, height: r, borderRadius: "50%", border: `1px solid rgba(255,255,255,${0.06 - i*0.015})`, top: "50%", left: "50%", transform: "translate(-50%,-50%)" }}/>
       ))}
       {/* Floating particles */}
@@ -1414,19 +1425,21 @@ function Splash({ go }: { go: () => void }) {
         </div>
       ))}
       {/* Logo block */}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 20, marginTop: 14 }}>
-        <div style={{ padding: 7, borderRadius: 42, background: "linear-gradient(145deg,rgba(99,215,255,.55),rgba(255,255,255,.08))", backdropFilter: "blur(16px)", border: "1px solid rgba(132,226,255,0.7)", boxShadow: "0 22px 65px rgba(0,9,28,.42), 0 0 42px rgba(38,194,255,.2)" }}>
-          <LogoMark size={176} light/>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22, marginTop: 4, position: "relative", zIndex: 2 }}>
+        <div className="splash-logo" style={{ padding: 8, borderRadius: 50, background: "linear-gradient(145deg,rgba(70,218,255,.55),rgba(255,255,255,.06))", backdropFilter: "blur(16px)", border: "1px solid rgba(132,226,255,0.72)", boxShadow: "0 28px 80px rgba(0,9,28,.52), 0 0 58px rgba(38,194,255,.28)" }}>
+          <LogoMark size={194} light/>
         </div>
-        <div style={{ textAlign: "center", padding: "11px 25px", borderRadius: 100, background: "rgba(255,255,255,0.1)", backdropFilter: "blur(10px)", border: "1px solid rgba(255,255,255,0.18)" }}>
-          <p style={{ margin: 0, fontFamily: "'Cairo', sans-serif", fontSize: 16, color: "rgba(255,255,255,0.9)", fontWeight: 500 }}>
-            تعلّم أذكى · درّس أفضل · تقدّم أسرع
-          </p>
+        <div style={{ textAlign: "center" }}>
+          <div style={{ fontFamily: LAT, color: "white", fontWeight: 900, letterSpacing: 2.6, fontSize: 21 }}>TEAC TEACHER</div>
+          <p style={{ margin: "8px 0 0", fontFamily: AR, fontSize: 14, color: "rgba(255,255,255,0.72)", fontWeight: 600 }}>منصة تعليم واحدة لكل هدف</p>
         </div>
       </div>
       {/* Loading bar */}
       <div style={{ position: "absolute", bottom: 56, left: "50%", transform: "translateX(-50%)", width: 64, height: 4, borderRadius: 2, background: "rgba(255,255,255,0.15)" }}>
         <div style={{ height: "100%", borderRadius: 2, background: "rgba(255,255,255,0.9)", animation: "splashLoad 2.2s ease forwards" }}/>
+      </div>
+      <div style={{ position: "absolute", bottom: 82, display: "flex", gap: 7 }}>
+        {["LIVE", "COURSES", "AI"].map((x) => <span key={x} style={{ fontFamily: LAT, fontSize: 9, fontWeight: 800, letterSpacing: .6, color: "rgba(255,255,255,.72)", padding: "5px 9px", borderRadius: 99, border: "1px solid rgba(255,255,255,.16)", background: "rgba(255,255,255,.06)" }}>{x}</span>)}
       </div>
       <style>{`@keyframes splashLoad{from{width:0}to{width:100%}}`}</style>
     </div>
@@ -1517,45 +1530,45 @@ function Onboard({ go, goLogin }: { go: () => void; goLogin: () => void }) {
       body: "مدرسك الحقيقي والمعلم الذكي يساعدوك تفهم، تتطور، وتوصل لهدفك.",
       accent: T.brand,
       tags: ["مدرس حقيقي", "معلم AI", "تتبع التقدم"],
+      image: "/onboarding/learn-smarter.png",
     },
     {
       headline: "مساعد AI دائماً معاك",
       body: "اسأل، ارفع صورة، واطلب شرح أي جزء في أي وقت — من غير انتظار.",
       accent: T.ai,
       tags: ["شرح فوري", "صور الأسئلة", "بدون انتظار"],
+      image: "/onboarding/ai-anytime.png",
     },
     {
       headline: "تابع تقدمك كل يوم",
       body: "تقارير واضحة تبين قوتك ونقاط التطوير في كل مادة.",
       accent: T.teal,
       tags: ["نسب الإنجاز", "نقاط القوة", "خطة تحسين"],
+      image: "/onboarding/track-progress.png",
     },
   ]
   const s = slides[slide]
   return (
     <div dir="rtl" style={{ flex: 1, display: "flex", flexDirection: "column", background: T.card, position: "relative", overflow: "hidden" }}>
       <StatusBar/>
-      <div style={{
-        flex: 1, minHeight: 0, position: "relative",
-        background: "radial-gradient(ellipse at 50% 40%, #DCEBFA 0%, #F3F7FC 58%, #FFFFFF 100%)",
-      }}>
+      <div style={{ flex: "0 0 55%", minHeight: 0, position: "relative", background: "#071F3B", overflow: "hidden" }}>
+        <img key={s.image} className="onboard-image" src={s.image} alt={s.headline} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}/>
+        <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg,rgba(2,12,28,.18) 35%,rgba(4,21,43,.12) 62%,rgba(7,31,59,.92) 100%)" }}/>
         <button onClick={goLogin} style={{
           position: "absolute", top: 54, left: 8, zIndex: 5,
           background: "none", border: "none", color: T.brand, fontSize: 15, fontWeight: 700,
           fontFamily: AR, cursor: "pointer", padding: "10px 16px",
         }}>تخطي</button>
-        <div style={{ position: "absolute", top: 54, right: 16, zIndex: 5 }}>
-          <LogoMark size={28}/>
+        <div style={{ position: "absolute", top: 58, right: 18, zIndex: 5 }}>
+          <LogoMark size={34} light/>
         </div>
-        <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", padding: "48px 8px 24px" }}>
-          <OnboardArt slide={slide}/>
-        </div>
+        <div style={{ position: "absolute", right: 20, bottom: 24, zIndex: 4, color: "white", fontFamily: AR, fontSize: 12, fontWeight: 700, padding: "7px 12px", borderRadius: 99, background: "rgba(4,21,43,.48)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(10px)" }}>تجربة تعليم مصممة لك</div>
       </div>
 
       <div style={{
         flexShrink: 0, background: T.card, borderRadius: "28px 28px 0 0",
         boxShadow: "0 -12px 40px rgba(18,59,115,0.10)",
-        padding: "20px 24px 34px",
+        padding: "18px 24px 30px",
         display: "flex", flexDirection: "column", gap: 0,
       }}>
         <div style={{ display: "flex", justifyContent: "center", gap: 6, marginBottom: 16 }}>
@@ -1566,7 +1579,7 @@ function Onboard({ go, goLogin }: { go: () => void; goLogin: () => void }) {
             }}/>
           ))}
         </div>
-        <h1 style={{ margin: "0 0 8px", fontSize: 28, fontWeight: 800, color: T.text, lineHeight: 1.25, fontFamily: AR, textAlign: "center" }}>
+        <h1 style={{ margin: "0 0 8px", fontSize: 27, fontWeight: 900, color: T.text, lineHeight: 1.25, fontFamily: AR, textAlign: "center" }}>
           {s.headline}
         </h1>
         <p style={{ margin: "0 0 16px", fontSize: 15, color: T.sub, lineHeight: 1.75, fontFamily: AR, textAlign: "center" }}>
@@ -5372,6 +5385,7 @@ function ExtraFlow({ screen, go, ctx }: {
 }) {
   const toast = useToast()
   const [autoRenew, setAutoRenew] = useState(true)
+  const [selectedOffer, setSelectedOffer] = useState<SubscriptionOffer>({ id: "plus", name: "Student Plus", price: 89, cycle: "month", teacher: false })
   const [handUp, setHandUp] = useState(false)
   const [callOpts, setCallOpts] = useState<Record<string, boolean>>({ "كتم": false, "سماعة": true, "بلوتوث": false })
   const [liveTab, setLiveTab] = useState("محادثة")
@@ -5970,14 +5984,14 @@ function ExtraFlow({ screen, go, ctx }: {
       ))}
     </Page>
   )
-  if (screen === "s-plans" || screen === "t-plans") return <Plans go={go} teacher={screen==="t-plans"} plan={ctx.plan ?? "free"}/>
-  if (screen === "checkout") return <Checkout go={go} onConfirm={() => ctx.setPlan?.(ctx.role === "t" ? "pro" : "plus")}/>
+  if (screen === "s-plans" || screen === "t-plans") return <Plans go={go} teacher={screen==="t-plans"} plan={ctx.plan ?? "free"} onSelect={setSelectedOffer}/>
+  if (screen === "checkout") return <Checkout go={go} offer={selectedOffer} onConfirm={() => ctx.setPlan?.(selectedOffer.id)}/>
   if (screen === "sub-ok") return (
     <div dir="rtl" style={{ flex: 1, display: "flex", flexDirection: "column" }}>
       <StatusBar/>
       <SuccessBlock
         title="تم تفعيل اشتراكك 🎉"
-        sub={ctx.role === "t" ? "Teacher Pro · التجديد 19 سبتمبر 2026" : "Student Plus · التجديد 19 سبتمبر 2026"}
+        sub={`${selectedOffer.name} · ${selectedOffer.cycle === "year" ? "اشتراك سنوي" : "اشتراك شهري"} · تم الدفع ${selectedOffer.price.toLocaleString()} ج.م`}
         cta="ابدأ الاستخدام"
         onCta={() => go(ctx.uni ? "u-home" : ctx.role === "t" ? "t-home" : "s-home")}
       />
@@ -6553,16 +6567,16 @@ function Withdraw({ go, verified }: { go: Go; verified: boolean }) {
   )
 }
 
-function Plans({ go, teacher, plan }: { go: Go; teacher: boolean; plan: PlanId }) {
+function Plans({ go, teacher, plan, onSelect }: { go: Go; teacher: boolean; plan: PlanId; onSelect: (offer: SubscriptionOffer) => void }) {
   const [yr, setYr] = useState(false)
   const plans = teacher ? [
-    { n: "Teacher Free", month: 0, year: 0, features: ["فصل واحد", "حتى 20 طالب", "رصيد AI أساسي"], cta: plan === "free" ? "خطتك الحالية" : "اختيار" },
-    { n: "Teacher Pro", month: 149, year: 1490, features: ["فصول وطلاب أكثر", "تحليلات وتقارير متقدمة", "إنشاء باقات وبث مباشر"], cta: plan === "pro" ? "خطتك الحالية" : "اشترك الآن", best: true },
-    { n: "Teacher Business", month: 299, year: 2990, features: ["سعة موسعة", "تقارير مالية احترافية", "دعم أولوية"], cta: "اشترك الآن" },
+    { id: "free" as PlanId, n: "Teacher Free", month: 0, year: 0, features: ["فصل واحد", "حتى 20 طالب", "رصيد AI أساسي"], cta: plan === "free" ? "خطتك الحالية" : "اختيار" },
+    { id: "pro" as PlanId, n: "Teacher Pro", month: 149, year: 1490, features: ["فصول وطلاب أكثر", "تحليلات وتقارير متقدمة", "إنشاء باقات وبث مباشر"], cta: plan === "pro" ? "خطتك الحالية" : "اشترك الآن", best: true },
+    { id: "pro" as PlanId, n: "Teacher Business", month: 299, year: 2990, features: ["سعة موسعة", "تقارير مالية احترافية", "دعم أولوية"], cta: "اشترك الآن" },
   ] : [
-    { n: "مجانية", month: 0, year: 0, features: ["الانضمام للفصول", "الواجبات والمتابعة", "استخدام AI محدود"], cta: plan === "free" ? "خطتك الحالية" : "اختيار" },
-    { n: "Student Plus", month: 89, year: 890, features: ["رصيد AI أعلى", "تحليلات تقدم أعمق", "خطط مذاكرة ذكية"], cta: plan === "plus" ? "خطتك الحالية" : "اشترك الآن", best: true },
-    { n: "Student Premium", month: 179, year: 1790, features: ["كل مزايا Plus", "رصيد AI موسّع", "أولوية في الجلسات المباشرة"], cta: plan === "pro" ? "خطتك الحالية" : "اشترك الآن" },
+    { id: "free" as PlanId, n: "مجانية", month: 0, year: 0, features: ["الانضمام للفصول", "الواجبات والمتابعة", "استخدام AI محدود"], cta: plan === "free" ? "خطتك الحالية" : "اختيار" },
+    { id: "plus" as PlanId, n: "Student Plus", month: 89, year: 890, features: ["رصيد AI أعلى", "تحليلات تقدم أعمق", "خطط مذاكرة ذكية"], cta: plan === "plus" ? "خطتك الحالية" : "اشترك الآن", best: true },
+    { id: "pro" as PlanId, n: "Student Premium", month: 179, year: 1790, features: ["كل مزايا Plus", "رصيد AI موسّع", "أولوية في الجلسات المباشرة"], cta: plan === "pro" ? "خطتك الحالية" : "اشترك الآن" },
   ]
   return (
     <Page title={teacher?"خطط المدرسين":"خطط الطالب"} onBack={() => go(teacher?"t-account":"s-account")}>
@@ -6577,7 +6591,12 @@ function Plans({ go, teacher, plan }: { go: Go; teacher: boolean; plan: PlanId }
       {plans.map((p) => {
         const price = yr ? p.year : p.month
         return (
-          <Card key={p.n} style={{ marginBottom: 12, padding: "18px", border: p.best ? `2px solid ${T.brand}` : `1px solid ${T.border}`, position: "relative" }} onClick={() => p.cta!=="خطتك الحالية" && go("checkout")}>
+          <Card key={p.n} style={{ marginBottom: 12, padding: "18px", border: p.best ? `2px solid ${T.brand}` : `1px solid ${T.border}`, position: "relative" }} onClick={() => {
+            if (p.cta === "خطتك الحالية") return
+            if (price === 0) return
+            onSelect({ id: p.id, name: p.n, price, cycle: yr ? "year" : "month", teacher, saving: yr ? "وفّرت قيمة شهرين" : undefined })
+            go("checkout")
+          }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 10 }}>
               <div>
                 {p.best && <Chip filled>الأكثر اختياراً</Chip>}
@@ -6598,7 +6617,10 @@ function Plans({ go, teacher, plan }: { go: Go; teacher: boolean; plan: PlanId }
                 <span style={{ width: 16, height: 16, color: T.emerald, display: "flex" }}>{Ic.check}</span>{feature}
               </div>
             ))}
-            <div style={{ fontFamily: AR, fontWeight: 800, color: p.cta === "خطتك الحالية" ? T.muted : T.brand, marginTop: 14 }}>{p.cta}</div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 14 }}>
+              <div style={{ fontFamily: AR, fontWeight: 800, color: p.cta === "خطتك الحالية" ? T.muted : T.brand }}>{p.cta}</div>
+              {yr && price > 0 && <Chip color={T.emerald}>خصم 17%</Chip>}
+            </div>
           </Card>
         )
       })}
@@ -6609,12 +6631,19 @@ function Plans({ go, teacher, plan }: { go: Go; teacher: boolean; plan: PlanId }
 
 function OnlinePlatforms({ go, role }: { go: Go; role: Role | null }) {
   const [tab, setTab] = useState("الكل")
+  const [expanded, setExpanded] = useState("TEAC Live")
   const back: Screen = role === "t" ? "t-account" : role === "p" ? "p-more" : role === "tr" ? "tr-home" : "s-home"
   const planTarget: Screen = role === "t" ? "t-plans" : "s-plans"
   const platforms = [
-    { name: "TEAC Live", kind: "مباشر", icon: "LIVE", desc: "حصص وجلسات تفاعلية مباشرة مع مدرسين ومدربين موثّقين.", price: "من 120 ج.م", unit: "للجلسة", color: "#0EA5E9", to: role === "t" ? "lives" as Screen : role === "tr" ? "tr-lives" as Screen : "find" as Screen },
-    { name: "TEAC Courses", kind: "مسجل", icon: "PLAY", desc: "كورسات مسجّلة، ملفات، اختبارات وشهادة إتمام في مكان واحد.", price: "من 299 ج.م", unit: "للكورس", color: T.brand, to: "courses" as Screen },
-    { name: "TEAC AI", kind: "ذكاء اصطناعي", icon: "AI", desc: "شرح فوري، حل تدريجي، خطط مذاكرة وتحليل لمستوى التقدم.", price: "89 ج.م", unit: "شهرياً", color: T.ai, to: planTarget },
+    { name: "TEAC Live", kind: "مباشر", icon: "LIVE", desc: "حصص وجلسات تفاعلية مباشرة مع مدرسين ومدربين موثّقين.", color: "#0EA5E9", to: role === "t" ? "lives" as Screen : role === "tr" ? "tr-lives" as Screen : "find" as Screen, packs: [
+      { name: "جلسة واحدة", price: "120 ج.م", note: "60 دقيقة" }, { name: "4 جلسات", price: "420 ج.م", note: "وفّر 60 ج.م", best: true }, { name: "8 جلسات", price: "760 ج.م", note: "وفّر 200 ج.م" },
+    ]},
+    { name: "TEAC Courses", kind: "مسجل", icon: "PLAY", desc: "كورسات مسجّلة، ملفات، اختبارات وشهادة إتمام في مكان واحد.", color: T.brand, to: "courses" as Screen, packs: [
+      { name: "كورس أساسي", price: "299 ج.م", note: "وصول 3 أشهر" }, { name: "كورس + Live", price: "499 ج.م", note: "جلستان مباشرتان", best: true }, { name: "مسار كامل", price: "899 ج.م", note: "3 كورسات + شهادة" },
+    ]},
+    { name: "TEAC AI", kind: "ذكاء اصطناعي", icon: "AI", desc: "شرح فوري، حل تدريجي، خطط مذاكرة وتحليل لمستوى التقدم.", color: T.ai, to: planTarget, packs: [
+      { name: "Free", price: "0 ج.م", note: "استخدام محدود" }, { name: "Plus", price: "89 ج.م", note: "شهرياً", best: true }, { name: "Premium", price: "179 ج.م", note: "رصيد موسّع" },
+    ]},
   ]
   const visible = tab === "الكل" ? platforms : platforms.filter((p) => p.kind === tab)
   return (
@@ -6636,7 +6665,9 @@ function OnlinePlatforms({ go, role }: { go: Go; role: Role | null }) {
         ))}
       </div>
 
-      {visible.map((platform) => (
+      {visible.map((platform) => {
+        const open = expanded === platform.name
+        return (
         <Card key={platform.name} style={{ marginBottom: 12, padding: "17px", border: `1px solid ${platform.color}25` }}>
           <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
             <div style={{ width: 52, height: 52, borderRadius: 16, background: platform.color + "14", color: platform.color, display: "flex", alignItems: "center", justifyContent: "center", fontFamily: LAT, fontWeight: 900, fontSize: 12, flexShrink: 0 }}>{platform.icon}</div>
@@ -6646,17 +6677,21 @@ function OnlinePlatforms({ go, role }: { go: Go; role: Role | null }) {
                 <Chip color={platform.color}>{platform.kind}</Chip>
               </div>
               <p style={{ fontFamily: AR, fontSize: 13, lineHeight: 1.7, color: T.muted, margin: "7px 0 12px" }}>{platform.desc}</p>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 10 }}>
-                <div>
-                  <div style={{ fontFamily: AR, fontWeight: 900, fontSize: 19, color: platform.color }}>{platform.price}</div>
-                  <div style={{ fontFamily: AR, fontSize: 11, color: T.muted }}>{platform.unit}</div>
-                </div>
-                <button onClick={() => go(platform.to)} style={{ border: "none", borderRadius: 12, padding: "10px 15px", background: platform.color, color: "white", fontFamily: AR, fontWeight: 800, cursor: "pointer" }}>عرض الباقات</button>
+              <div style={{ display: "flex", gap: 6, overflowX: "auto", direction: "rtl", paddingBottom: 2 }}>
+                {platform.packs.map((pack) => <div key={pack.name} style={{ minWidth: 92, padding: "8px 9px", borderRadius: 12, background: pack.best ? platform.color + "12" : T.brandXLight, border: `1px solid ${pack.best ? platform.color + "35" : T.border}` }}><div style={{ fontFamily: AR, fontSize: 10, color: T.muted }}>{pack.name}</div><div style={{ fontFamily: AR, fontWeight: 900, fontSize: 13, color: platform.color, whiteSpace: "nowrap" }}>{pack.price}</div></div>)}
               </div>
             </div>
           </div>
+          {open && <div className="animate-fade-in" style={{ marginTop: 14, paddingTop: 12, borderTop: `1px solid ${T.border}` }}>
+            {platform.packs.map((pack) => <div key={pack.name} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, padding: "9px 0" }}>
+              <div><div style={{ fontFamily: AR, fontWeight: 800, fontSize: 13 }}>{pack.name} {pack.best && <span style={{ color: T.emerald, fontSize: 10 }}>· الأفضل قيمة</span>}</div><div style={{ fontFamily: AR, color: T.muted, fontSize: 11 }}>{pack.note}</div></div>
+              <div style={{ fontFamily: AR, fontWeight: 900, color: platform.color, whiteSpace: "nowrap" }}>{pack.price}</div>
+            </div>)}
+            <button onClick={() => go(platform.to)} style={{ width: "100%", border: "none", borderRadius: 13, padding: "11px 15px", marginTop: 5, background: platform.color, color: "white", fontFamily: AR, fontWeight: 800, cursor: "pointer" }}>اختيار وبدء الاشتراك</button>
+          </div>}
+          <button onClick={() => setExpanded(open ? "" : platform.name)} style={{ width: "100%", border: "none", background: "transparent", color: platform.color, fontFamily: AR, fontWeight: 800, padding: "11px 0 0", cursor: "pointer" }}>{open ? "إخفاء التفاصيل" : "عرض تفاصيل الباقات"}</button>
         </Card>
-      ))}
+      )})}
 
       <Card style={{ background: T.brandXLight, border: `1px solid ${T.border}` }} onClick={() => go(planTarget)}>
         <div style={{ fontFamily: AR, fontWeight: 900 }}>قارن اشتراكات TEAC</div>
@@ -6666,24 +6701,25 @@ function OnlinePlatforms({ go, role }: { go: Go; role: Role | null }) {
   )
 }
 
-function Checkout({ go, onConfirm }: { go: Go; onConfirm: () => void }) {
+function Checkout({ go, offer, onConfirm }: { go: Go; offer: SubscriptionOffer; onConfirm: () => void }) {
   const [code, setCode] = useState("")
   const [st, setSt] = useState("")
   return (
-    <Page title="ملخص الاشتراك" onBack={() => go("s-plans")} footer={<Btn onClick={() => { onConfirm(); go("sub-ok") }}>تأكيد الاشتراك</Btn>}>
+    <Page title="ملخص الاشتراك" onBack={() => go(offer.teacher ? "t-plans" : "s-plans")} footer={<Btn onClick={() => { onConfirm(); go("sub-ok") }}>تأكيد ودفع {st === "ok" ? Math.max(0, offer.price - 15) : offer.price} ج.م</Btn>}>
       <PriceSummary rows={[
-        { k: "الخطة", v: "Student Plus" },
-        { k: "الفترة", v: "شهري" },
-        { k: "السعر", v: "89 ج.م" },
+        { k: "الخطة", v: offer.name },
+        { k: "الفترة", v: offer.cycle === "year" ? "سنوي" : "شهري" },
+        { k: "السعر", v: `${offer.price.toLocaleString()} ج.م` },
+        ...(offer.saving ? [{ k: "التوفير", v: offer.saving }] : []),
         { k: "الخصم", v: st==="ok" ? "-15 ج.م" : "—" },
         { k: "الضريبة إن وُجدت", v: "حسب الفاتورة" },
-      ]} total={st==="ok"?"74 ج.م":"89 ج.م"}/>
+      ]} total={`${st === "ok" ? Math.max(0, offer.price - 15) : offer.price} ج.م`}/>
       <div style={{ height: 12 }}/>
       <p style={{ fontFamily: AR, fontWeight: 700 }}>هل لديك كود خصم؟</p>
       <Input placeholder="أدخل كود الخصم" value={code} onChange={setCode}/>
       <Btn variant="ghost" onClick={() => setSt(code.toUpperCase()==="TEAC15"?"ok":"bad")}>تطبيق</Btn>
       {st==="ok" && <p style={{ fontFamily: AR, color: T.emerald }}>تم تطبيق الكوبون</p>}
-      <p style={{ fontFamily: AR, fontSize: 13, color: T.muted, marginTop: 12 }}>سيتم تجديد الاشتراك تلقائياً في 19 سبتمبر 2026 ما لم يتم إلغاء التجديد.</p>
+      <p style={{ fontFamily: AR, fontSize: 13, color: T.muted, marginTop: 12 }}>سيتم التجديد تلقائياً بعد نهاية الفترة، ويمكنك إيقاف التجديد من إدارة الاشتراك في أي وقت.</p>
     </Page>
   )
 }
@@ -6809,10 +6845,13 @@ function IPhoneFrame({ children }: { children: ReactNode }) {
 
 // ─── App Root ─────────────────────────────────────────────────────────────────
 export default function App() {
-  const [screen, setScreen] = useState<Screen>("splash")
+  const previewParams = new URLSearchParams(window.location.search)
+  const previewScreen = previewParams.get("screen") as Screen | null
+  const previewRole = previewParams.get("role") as Role | null
+  const [screen, setScreen] = useState<Screen>(previewScreen ?? "splash")
   const [hasTeacher, setHasTeacher] = useState(false)
   const [teacherEmpty, setTeacherEmpty] = useState(true)
-  const [role, setRole] = useState<Role | null>(null)
+  const [role, setRole] = useState<Role | null>(previewRole)
   const [hasKids, setHasKids] = useState(false)
   const [kids] = useState<Kid[]>(DEMO_KIDS)
   const [kidId, setKidId] = useState("ahmed")
@@ -7014,6 +7053,7 @@ export default function App() {
         )}
         {screen === "s-start" && <StudentStart go={go}/>}
         {screen === "s-home" && <StudentHome go={go} hasTeacher={hasTeacher}/>}
+        {screen === "online-platforms" && <OnlinePlatforms go={go} role={role}/>} 
         {screen === "u-home" && uniProfile && (
           <UniversityHome
             go={go}
